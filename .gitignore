@@ -1,0 +1,51 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.eclipse/
+*.launch
+.settings/
+.classpath
+.project
+
+# Gradle and Fabric. Wrapper jar stays tracked.
+.gradle/
+build/
+out/
+classes/
+bin/
+run/
+.fabric/
+
+# Logs and crash dumps
+logs/
+*.log
+crash-reports/
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# Generated Minecraft world, not the datapack sources
+world/region/
+world/entities/
+world/playerdata/
+world/poi/
+world/data/
+world/stats/
+world/advancements/
+world/DIM*/
+world/level.dat
+world/level.dat_old
+world/session.lock
+*.mca
+
+# Loose dependency copies next to a mod. Vendored jars belong in libs/.
+/mods/*/*.jar
