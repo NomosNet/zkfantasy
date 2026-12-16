@@ -1,0 +1,91 @@
+{
+    "starting_y": 6,
+    "horizontal_scale": 1,
+    "vertical_scale": 1,
+    "height_map": "polit:world",
+    "surface_biomes": {
+        "map": "polit:world",
+        "biomes": [
+            {
+                "biome": "minecraft:ocean",
+                "color": "#05253E"
+            },
+            {
+                "biome": "minecraft:deep_ocean",
+                "color": "#031828"
+            },
+            {
+                "biome": "minecraft:river",
+                "color": "#3A7AB4"
+            },
+            {
+                "biome": "minecraft:beach",
+                "color": "#C4B058"
+            },
+            {
+                "biome": "minecraft:plains",
+                "color": "#8FBF5A"
+            },
+            {
+                "biome": "minecraft:sunflower_plains",
+                "color": "#A8B84A"
+            },
+            {
+                "biome": "minecraft:forest",
+                "color": "#3D8C3A"
+            },
+            {
+                "biome": "minecraft:dark_forest",
+                "color": "#1E4A28"
+            },
+            {
+                "biome": "minecraft:bamboo_jungle",
+                "color": "#4CB83A"
+            },
+            {
+                "biome": "minecraft:taiga",
+                "color": "#2A5A40"
+            },
+            {
+                "biome": "minecraft:meadow",
+                "color": "#7FC458"
+            },
+            {
+                "biome": "minecraft:cherry_grove",
+                "color": "#E89AA8"
+            },
+            {
+                "biome": "minecraft:old_growth_birch_forest",
+                "color": "#C87828"
+            },
+            {
+                "biome": "minecraft:savanna",
+                "color": "#D0B060"
+            },
+            {
+                "biome": "minecraft:badlands",
+                "color": "#A05020"
+            },
+            {
+                "biome": "minecraft:windswept_hills",
+                "color": "#8A8A8A"
+            },
+            {
+                "biome": "minecraft:snowy_plains",
+                "color": "#D8E4F0"
+            },
+            {
+                "biome": "minecraft:snowy_slopes",
+                "color": "#F5F5F5"
+            },
+            {
+                "biome": "minecraft:snowy_taiga",
+                "color": "#6A8898"
+            },
+            {
+                "biome": "minecraft:swamp",
+                "color": "#3A5A38"
+            }
+        ]
+    }
+}
