@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "nomos-city",
+	"version": "${version}",
+	"name": "Nomos-city",
+	"description": "Провинции эпохи воюющих провинций: владелец, уровень, религия и найм гарнизона.",
+	"authors": [
+		"WorldofCraft9"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/nomos-city/icon.png",
+	"environment": "*",
+	"mixins": [
+		"nomos-city.mixins.json"
+	],
+	"entrypoints": {
+		"main": [
+			"com.zkshogun.nomoscity.NomosCity"
+		],
+		"client": [
+			"com.zkshogun.nomoscity.client.NomosCityClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"nomosiki": "*",
+		"zk-ship": "*",
+		"zk-workers": "*",
+		"bluemap": "*"
+	}
+}

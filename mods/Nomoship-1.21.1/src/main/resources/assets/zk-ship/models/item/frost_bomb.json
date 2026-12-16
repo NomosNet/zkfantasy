@@ -1,0 +1,7 @@
+{
+  "parent": "zk-ship:custom/cannon_ball_0",
+  "textures": {
+    "particle": "zk-ship:block/frost_bomb_block",
+    "2": "zk-ship:block/frost_bomb_block"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "type": "nomos-city:coin_compress",
+  "ingredient": { "item": "nomos-city:gold_coin" },
+  "result": { "id": "nomos-city:diamond_coin", "count": 1 }
+}

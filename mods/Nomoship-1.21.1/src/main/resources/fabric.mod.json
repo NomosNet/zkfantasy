@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "zk-ship",
+	"version": "${version}",
+	"name": "zk-ship",
+	"description": "Build a ship out of blocks, sail it, and fire cannons and mortars from the deck.",
+	"authors": [
+		"zkshogun"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zkshogun.zkship.ZkShip"
+		],
+		"client": [
+			"com.zkshogun.zkship.client.ZkShipClient"
+		]
+	},
+	"mixins": [
+		"zk-ship.mixins.json",
+		{
+			"config": "zk-ship.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"geckolib": "*"
+	}
+}

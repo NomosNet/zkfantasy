@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "zkban",
+	"version": "${version}",
+	"name": "zkban",
+	"description": "Запрещает зажигалке поджигать блоки и не даёт вылить ведро лавы.",
+	"authors": [
+		"ZK"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zkshogun.zkban.ZkBan"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

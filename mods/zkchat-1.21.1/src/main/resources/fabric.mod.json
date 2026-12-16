@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "zkchat",
+	"version": "${version}",
+	"name": "ZK Chat",
+	"description": "Локальный чат в радиусе 100 блоков, глобальный через ! и фильтр мата.",
+	"authors": [
+		"WorldofCraft9"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/zkchat/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zkshogun.zkchat.ZkChat"
+		]
+	},
+	"mixins": [
+		"zkchat.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,4 @@
+{
+  "parent": "zk-ship:block/cushion",
+  "textures": { "wool": "minecraft:block/green_wool" }
+}

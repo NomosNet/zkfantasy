@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "zkjoin",
+	"version": "${version}",
+	"name": "zkjoin",
+	"description": "Join-ticket gate for the official launcher. Client sends a one-time ticket; the server consumes it and challenges operators.",
+	"authors": [
+		"ZK"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zkjoin.Zkjoin"
+		],
+		"client": [
+			"com.zkjoin.client.ZkjoinClient"
+		]
+	},
+	"mixins": [
+		"zkjoin.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

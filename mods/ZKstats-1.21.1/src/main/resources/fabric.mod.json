@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "zkstats",
+	"version": "${version}",
+	"name": "ZKstats",
+	"description": "Once a day, reads vanilla player stats and Nomosiki factions, then posts them to the site.",
+	"authors": [
+		"ZK"
+	],
+	"license": "CC0-1.0",
+	"environment": "server",
+	"entrypoints": {
+		"main": [
+			"com.zkstats.Zkstats"
+		]
+	},
+	"suggests": {
+		"nomosiki": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

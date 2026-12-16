@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "cushion",
+  "pattern": [
+    "###"
+  ],
+  "key": { "#": { "item": "minecraft:purple_wool" } },
+  "result": { "id": "zk-ship:purple_cushion", "count": 1 }
+}

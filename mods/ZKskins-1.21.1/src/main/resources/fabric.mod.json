@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "skinzk",
+	"version": "${version}",
+	"name": "skinzk",
+	"description": "Loads skins from ZkWebsite (GET /v1/skins/{username}) and applies them for all players on an offline Fabric server.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/skinzk/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.Skinzk"
+		],
+		"client": [
+			"com.example.client.SkinzkClient"
+		]
+	},
+	"mixins": [
+		"skinzk.mixins.json",
+		{
+			"config": "skinzk.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

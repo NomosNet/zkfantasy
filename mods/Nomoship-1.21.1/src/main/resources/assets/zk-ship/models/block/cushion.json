@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#wool"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 6, 16],
+      "faces": {
+        "down": { "texture": "#wool", "cullface": "down" },
+        "up": { "texture": "#wool" },
+        "north": { "texture": "#wool" },
+        "south": { "texture": "#wool" },
+        "west": { "texture": "#wool" },
+        "east": { "texture": "#wool" }
+      }
+    }
+  ]
+}

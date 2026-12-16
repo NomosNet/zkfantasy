@@ -1,0 +1,2 @@
+Models and textures for the mermaid and abyss mermaid are taken from the Neo Elementals addon (Neo-Elementals-1.5.2).
+They are not covered by the Nomosiki CC0 license.

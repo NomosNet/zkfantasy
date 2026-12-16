@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "tag": "nomos-city:copper_coin_material" }
+  ],
+  "result": {
+    "id": "nomos-city:copper_coin",
+    "count": 1
+  }
+}

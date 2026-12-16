@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.zkcore.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"PlayerInfoMixin",
+		"PlayerTabOverlayMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

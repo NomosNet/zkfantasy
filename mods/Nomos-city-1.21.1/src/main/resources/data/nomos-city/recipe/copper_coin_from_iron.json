@@ -1,0 +1,5 @@
+{
+  "type": "nomos-city:coin_split",
+  "ingredient": { "item": "nomos-city:iron_coin" },
+  "result": { "id": "nomos-city:copper_coin", "count": 10 }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "zk-ship:cannon_barrel_straight" } ], "conditions": [ { "condition": "minecraft:survives_explosion" } ] }
+  ]
+}

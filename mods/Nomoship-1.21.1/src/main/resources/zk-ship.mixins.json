@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.zkshogun.zkship.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"ShipDeckMoveMixin",
+		"ShipExplosionMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

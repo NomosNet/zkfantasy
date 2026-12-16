@@ -1,0 +1,7 @@
+{
+  "parent": "zk-ship:custom/cannon",
+  "textures": {
+    "particle": "zk-ship:block/cannon_break",
+    "0": "zk-ship:block/cannon"
+  }
+}

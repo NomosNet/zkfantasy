@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "zk-ship:block/barrel_particle" },
+    "facing=east": { "model": "zk-ship:block/barrel_particle", "y": 90 },
+    "facing=south": { "model": "zk-ship:block/barrel_particle", "y": 180 },
+    "facing=west": { "model": "zk-ship:block/barrel_particle", "y": 270 }
+  }
+}

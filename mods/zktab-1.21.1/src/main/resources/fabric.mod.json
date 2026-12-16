@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "zktab",
+	"version": "${version}",
+	"name": "zktab",
+	"description": "Shows a custom banner at the top of the player tab list. Dedicated servers can gate joins via a website API.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/zktab/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.Zktab"
+		],
+		"client": [
+			"com.example.client.ZktabClient"
+		]
+	},
+	"mixins": [
+		"zktab.mixins.json",
+		{
+			"config": "zktab.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

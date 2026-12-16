@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "zk-ship:block/cannon" },
+    "facing=east": { "model": "zk-ship:block/cannon", "y": 90 },
+    "facing=south": { "model": "zk-ship:block/cannon", "y": 180 },
+    "facing=west": { "model": "zk-ship:block/cannon", "y": 270 }
+  }
+}

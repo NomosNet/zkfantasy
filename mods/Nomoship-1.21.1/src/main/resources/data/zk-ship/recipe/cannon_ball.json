@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bbb",
+    "aba"
+  ],
+  "key": { "a": { "item": "minecraft:iron_nugget" }, "b": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "zk-ship:cannon_ball", "count": 1 }
+}

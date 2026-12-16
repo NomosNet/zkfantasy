@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "psp",
+    " s "
+  ],
+  "key": { "p": { "tag": "minecraft:planks" }, "s": { "item": "minecraft:stick" } },
+  "result": { "id": "zk-ship:helm", "count": 1 }
+}
