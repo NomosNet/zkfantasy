@@ -436,6 +436,9 @@ public class NomosikEntity extends PathfinderMob implements ExtendedScreenHandle
 	}
 
 	public NomosikRace getNomosikRace() { return NomosikAppearanceLogic.getNomosikRace(this); }
+	/** Race label shown on the hire screen. */
+	public String getRaceTranslationKey() { return this.getNomosikRace().translationKey(); }
+	public boolean isGuiPreview() { return this.guiPreview; }
 	public int getHumanSkinVariant() { return NomosikAppearanceLogic.getHumanSkinVariant(this); }
 	public void setHumanSkinVariant(int index) { NomosikAppearanceLogic.setHumanSkinVariant(this, index); }
 	public void configureGuiPreview(NomosikRace race, int humanSkinVariant) { NomosikAppearanceLogic.configureGuiPreview(this, race, humanSkinVariant, null); }
@@ -781,15 +784,22 @@ public class NomosikEntity extends PathfinderMob implements ExtendedScreenHandle
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
 		SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
 		this.setPersistenceRequired();
-		this.setCanPickUpLoot(true);
-		if (this.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()) {
-			this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
-		}
-		if (this.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty()) {
-			this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+		if (this.usesStarterGear()) {
+			this.setCanPickUpLoot(true);
+			if (this.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()) {
+				this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+			}
+			if (this.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty()) {
+				this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+			}
 		}
 		this.entityData.set(DATA_HUMAN_SKIN_VARIANT, this.getRandom().nextInt(HUMAN_SKIN_VARIANT_COUNT));
 		return data;
+	}
+
+	/** Whether a fresh unit gets a sword and shield and picks up gear from the ground. */
+	protected boolean usesStarterGear() {
+		return true;
 	}
 
 	@Override

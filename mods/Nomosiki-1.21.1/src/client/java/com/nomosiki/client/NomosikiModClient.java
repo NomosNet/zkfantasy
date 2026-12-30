@@ -178,12 +178,16 @@ public class NomosikiModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.CAPTAIN, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.DEFAULT));
 		EntityRendererRegistry.register(ModEntities.MERMAID, MermaidRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ABYSS_MERMAID, MermaidRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SOUL_HARVESTER, SoulHarvesterRenderer::new);
+		EntityRendererRegistry.register(ModEntities.FIRE_CHAOS, FireChaosRenderer::new);
 
 		// Custom portrait textures must not use SpawnEggItem shell/spot tinting.
-		// Mermaid eggs use the vanilla two-tone template, so they keep the item colors.
+		// Mermaid and boss eggs use the vanilla two-tone template, so they keep the item colors.
 		List<Item> spawnEggs = new ArrayList<>(ModItems.playableUnitSpawnEggs());
 		spawnEggs.remove(ModItems.MERMAID_SPAWN_EGG);
 		spawnEggs.remove(ModItems.ABYSS_MERMAID_SPAWN_EGG);
+		spawnEggs.remove(ModItems.SOUL_HARVESTER_SPAWN_EGG);
+		spawnEggs.remove(ModItems.FIRE_CHAOS_SPAWN_EGG);
 		ColorProviderRegistry.ITEM.register((stack, tintIndex) -> -1, spawnEggs.toArray(Item[]::new));
 
 		net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_TRANSLUCENT.register(

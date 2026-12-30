@@ -1,2 +1,6 @@
 Models and textures for the mermaid and abyss mermaid are taken from the Neo Elementals addon (Neo-Elementals-1.5.2).
 They are not covered by the Nomosiki CC0 license.
+
+Models, textures and animations for the soul harvester and fire chaos are converted from Figura avatars.
+Rig and animations by Fortit. Soul Harvester model by Codex.
+They are not covered by the Nomosiki CC0 license.

@@ -4,7 +4,10 @@ import com.nomosiki.NomosikiMod;
 import com.nomosiki.entity.AbyssMermaidEntity;
 import com.nomosiki.entity.ArcherEntity;
 import com.nomosiki.entity.BritishEntity;
+import com.nomosiki.entity.BossMonsterEntity;
 import com.nomosiki.entity.CaptainEntity;
+import com.nomosiki.entity.FireChaosEntity;
+import com.nomosiki.entity.SoulHarvesterEntity;
 import com.nomosiki.entity.KnightEntity;
 import com.nomosiki.entity.MermaidEntity;
 import com.nomosiki.entity.AshigaruArtilleristEntity;
@@ -210,6 +213,25 @@ public final class ModEntities {
 			.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
 			.clientTrackingRange(10)
 			.build(NomosikiMod.id("captain").toString()));
+	public static final EntityType<SoulHarvesterEntity> SOUL_HARVESTER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		NomosikiMod.id("soul_harvester"),
+		EntityType.Builder.of(SoulHarvesterEntity::new, MobCategory.CREATURE)
+			.sized(1.2F, 2.8F)
+			.eyeHeight(2.2F)
+			.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+			.clientTrackingRange(10)
+			.build(NomosikiMod.id("soul_harvester").toString()));
+	public static final EntityType<FireChaosEntity> FIRE_CHAOS = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		NomosikiMod.id("fire_chaos"),
+		EntityType.Builder.of(FireChaosEntity::new, MobCategory.CREATURE)
+			.sized(1.2F, 2.8F)
+			.eyeHeight(2.2F)
+			.fireImmune()
+			.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+			.clientTrackingRange(10)
+			.build(NomosikiMod.id("fire_chaos").toString()));
 
 	private ModEntities() {
 	}
@@ -237,6 +259,8 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(CAPTAIN, CaptainEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(MERMAID, NomosikEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ABYSS_MERMAID, AbyssMermaidEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SOUL_HARVESTER, BossMonsterEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(FIRE_CHAOS, BossMonsterEntity.createAttributes());
 		registerGroundPlacement(NOMOSIK);
 		registerGroundPlacement(ARCHER);
 		registerGroundPlacement(KNIGHT);
@@ -259,6 +283,8 @@ public final class ModEntities {
 		registerGroundPlacement(CAPTAIN);
 		registerGroundPlacement(MERMAID);
 		registerGroundPlacement(ABYSS_MERMAID);
+		registerGroundPlacement(SOUL_HARVESTER);
+		registerGroundPlacement(FIRE_CHAOS);
 	}
 
 	private static <T extends net.minecraft.world.entity.Mob> void registerGroundPlacement(EntityType<T> type) {

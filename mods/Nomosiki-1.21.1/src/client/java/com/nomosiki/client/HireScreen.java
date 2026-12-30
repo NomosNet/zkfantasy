@@ -75,7 +75,7 @@ public class HireScreen extends AbstractContainerScreen<HireScreenHandler> {
 		graphics.drawString(this.font, nomosik.getDisplayName(), sx, sy, SakuraStyle.TITLE, false);
 		sy += 14;
 		graphics.drawString(this.font, Component.translatable("screen.nomosiki.hire.stat_race",
-			Component.translatable(nomosik.getNomosikRace().translationKey())), sx, sy, SakuraStyle.INK, false);
+			Component.translatable(nomosik.getRaceTranslationKey())), sx, sy, SakuraStyle.INK, false);
 		sy += 12;
 		graphics.drawString(this.font, Component.translatable("screen.nomosiki.hire.stat_hp",
 			String.format("%.0f / %.0f", nomosik.getHealth(), nomosik.getMaxHealth())), sx, sy, SakuraStyle.INK, false);
