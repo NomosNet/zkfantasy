@@ -1,0 +1,15 @@
+{
+  "school": "spell_power:arcane",
+  "range": 24,
+  "active": {},
+  "impacts": [
+    {
+      "action": {
+        "type": "DAMAGE",
+        "damage": {
+          "spell_power_coefficient": 1
+        }
+      }
+    }
+  ]
+}

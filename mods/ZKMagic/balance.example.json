@@ -1,0 +1,783 @@
+{
+  "_particles": 1,
+  "_rules": {
+    "combatTicks": 200,
+    "corpseTicks": 600,
+    "corpseLimit": 32,
+    "corpseRegen": 4,
+    "waterRegen": 6,
+    "stormDistance": 24,
+    "dwarfPercent": 75,
+    "wetFirePercent": 50,
+    "undeadPercent": 125,
+    "roofPercent": 50,
+    "sealPercent": 75,
+    "sealTicks": 8,
+    "debt": 25,
+    "trailDamage": 2,
+    "trapDelay": 20,
+    "harpoonDry": 2,
+    "harpoonWet": 4,
+    "saltSlow": 10,
+    "wetTicks": 60,
+    "spinPercent": 32,
+    "stepPush": 2,
+    "wedgePush": 2,
+    "forkPower": 1,
+    "forkCount": 2,
+    "tackleTicks": 20,
+    "nodeLimit": 3,
+    "trianglePeriod": 40,
+    "triangleDelay": 20,
+    "triangleRadius": 1.5,
+    "projectileSpeed": 1.5,
+    "shotRecoil": 1,
+    "shotCosine": 0.78,
+    "hitTransfer": 50,
+    "smokeRefresh": 26,
+    "HUMAN_cap": 80,
+    "HUMAN_regen": 4,
+    "HUMAN_combat": 2,
+    "ELF_cap": 120,
+    "ELF_regen": 5,
+    "ELF_combat": 2,
+    "DEMON_cap": 100,
+    "DEMON_regen": 6,
+    "DEMON_combat": 3,
+    "DWARF_cap": 0,
+    "DWARF_regen": 0,
+    "DWARF_combat": 0,
+    "UNDEAD_cap": 110,
+    "UNDEAD_regen": 3,
+    "UNDEAD_combat": 2,
+    "ATLANTEAN_cap": 100,
+    "ATLANTEAN_regen": 1,
+    "ATLANTEAN_combat": 1,
+    "BEASTFOLK_cap": 70,
+    "BEASTFOLK_regen": 4,
+    "BEASTFOLK_combat": 3,
+    "ORC_cap": 60,
+    "ORC_regen": 3,
+    "ORC_combat": 2
+  },
+  "word": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 2,
+    "durationTicks": 120,
+    "range": 12,
+    "radius": 3
+  },
+  "hands": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 4,
+    "durationTicks": 60,
+    "range": 5,
+    "radius": 1
+  },
+  "vow": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 6,
+    "durationTicks": 100,
+    "range": 8,
+    "radius": 1
+  },
+  "incense": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 1,
+    "durationTicks": 80,
+    "range": 8,
+    "radius": 4
+  },
+  "judgment": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 3,
+    "durationTicks": 100,
+    "range": 16,
+    "radius": 1
+  },
+  "bell": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 1,
+    "durationTicks": 80,
+    "range": 12,
+    "radius": 12
+  },
+  "threshold": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 20,
+    "durationTicks": 160,
+    "range": 12,
+    "radius": 2
+  },
+  "pilgrimage": {
+    "cost": 20,
+    "castTicks": 36,
+    "cooldownTicks": 400,
+    "power": 20,
+    "durationTicks": 160,
+    "range": 8,
+    "radius": 1.5
+  },
+  "confession": {
+    "cost": 20,
+    "castTicks": 36,
+    "cooldownTicks": 400,
+    "power": 1,
+    "durationTicks": 80,
+    "range": 10,
+    "radius": 1
+  },
+  "liturgy": {
+    "cost": 35,
+    "castTicks": 60,
+    "cooldownTicks": 1200,
+    "power": 1,
+    "durationTicks": 120,
+    "range": 6,
+    "radius": 6
+  },
+  "polar": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 2,
+    "durationTicks": 400,
+    "range": 24,
+    "radius": 1
+  },
+  "dust": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 100,
+    "durationTicks": 100,
+    "range": 20,
+    "radius": 4
+  },
+  "orbit": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 2,
+    "durationTicks": 100,
+    "range": 8,
+    "radius": 2
+  },
+  "comet": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 5,
+    "durationTicks": 400,
+    "range": 5,
+    "radius": 1
+  },
+  "twins": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 4,
+    "durationTicks": 80,
+    "range": 24,
+    "radius": 0.6
+  },
+  "redshift": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 3,
+    "durationTicks": 1,
+    "range": 24,
+    "radius": 5
+  },
+  "parallax": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 1,
+    "durationTicks": 60,
+    "range": 24,
+    "radius": 1
+  },
+  "falling": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 6,
+    "durationTicks": 40,
+    "range": 24,
+    "radius": 3
+  },
+  "guide": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 50,
+    "durationTicks": 400,
+    "range": 24,
+    "radius": 12
+  },
+  "hunter": {
+    "cost": 35,
+    "castTicks": 60,
+    "cooldownTicks": 1200,
+    "power": 4,
+    "durationTicks": 120,
+    "range": 24,
+    "radius": 16
+  },
+  "ember": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 2,
+    "durationTicks": 120,
+    "range": 18,
+    "radius": 1
+  },
+  "collect": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 3,
+    "durationTicks": 1,
+    "range": 16,
+    "radius": 1
+  },
+  "signature": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 2,
+    "durationTicks": 400,
+    "range": 16,
+    "radius": 6
+  },
+  "sulfur": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 80,
+    "range": 12,
+    "radius": 4
+  },
+  "infernal": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 4,
+    "durationTicks": 40,
+    "range": 4,
+    "radius": 1
+  },
+  "fineprint": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 4,
+    "durationTicks": 100,
+    "range": 12,
+    "radius": 3
+  },
+  "loan": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 20,
+    "durationTicks": 160,
+    "range": 1,
+    "radius": 1
+  },
+  "ash": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 3,
+    "durationTicks": 80,
+    "range": 4,
+    "radius": 1
+  },
+  "breach": {
+    "cost": 20,
+    "castTicks": 36,
+    "cooldownTicks": 400,
+    "power": 3,
+    "durationTicks": 1,
+    "range": 12,
+    "radius": 3
+  },
+  "furnace": {
+    "cost": 35,
+    "castTicks": 60,
+    "cooldownTicks": 1200,
+    "power": 5,
+    "durationTicks": 100,
+    "range": 15,
+    "radius": 6
+  },
+  "rivet": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 3,
+    "durationTicks": 600,
+    "range": 4,
+    "radius": 2
+  },
+  "hook": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 5,
+    "durationTicks": 1,
+    "range": 12,
+    "radius": 1
+  },
+  "smoke": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 100,
+    "range": 12,
+    "radius": 4
+  },
+  "rod": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 600,
+    "range": 6,
+    "radius": 6
+  },
+  "trap": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 20,
+    "durationTicks": 600,
+    "range": 5,
+    "radius": 0.8
+  },
+  "hammer": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 60,
+    "range": 5,
+    "radius": 6
+  },
+  "scatter": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 5,
+    "durationTicks": 1,
+    "range": 6,
+    "radius": 6
+  },
+  "wire": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 600,
+    "range": 8,
+    "radius": 0.6
+  },
+  "breech": {
+    "cost": 0,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 3,
+    "durationTicks": 1,
+    "range": 1,
+    "radius": 1
+  },
+  "bastion": {
+    "cost": 0,
+    "castTicks": 60,
+    "cooldownTicks": 1200,
+    "power": 15,
+    "durationTicks": 240,
+    "range": 6,
+    "radius": 2.5
+  },
+  "chill": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 2,
+    "durationTicks": 40,
+    "range": 18,
+    "radius": 1
+  },
+  "shell": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 4,
+    "durationTicks": 200,
+    "range": 8,
+    "radius": 1
+  },
+  "hand": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 20,
+    "range": 12,
+    "radius": 2
+  },
+  "wisp": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 100,
+    "range": 24,
+    "radius": 1
+  },
+  "shroud": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 1,
+    "durationTicks": 100,
+    "range": 6,
+    "radius": 6
+  },
+  "exchange": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 1,
+    "durationTicks": 1,
+    "range": 8,
+    "radius": 1
+  },
+  "knell": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 2,
+    "durationTicks": 120,
+    "range": 16,
+    "radius": 6
+  },
+  "fence": {
+    "cost": 20,
+    "castTicks": 36,
+    "cooldownTicks": 400,
+    "power": 3,
+    "durationTicks": 100,
+    "range": 10,
+    "radius": 1
+  },
+  "order": {
+    "cost": 20,
+    "castTicks": 36,
+    "cooldownTicks": 400,
+    "power": 3,
+    "durationTicks": 160,
+    "range": 12,
+    "radius": 4
+  },
+  "watch": {
+    "cost": 35,
+    "castTicks": 60,
+    "cooldownTicks": 1200,
+    "power": 3,
+    "durationTicks": 240,
+    "range": 12,
+    "radius": 2
+  },
+  "harpoon": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 2,
+    "durationTicks": 1,
+    "range": 18,
+    "radius": 1
+  },
+  "mist": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 1,
+    "durationTicks": 120,
+    "range": 16,
+    "radius": 5
+  },
+  "pearl": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 400,
+    "range": 12,
+    "radius": 1
+  },
+  "crest": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 8,
+    "durationTicks": 1,
+    "range": 8,
+    "radius": 1
+  },
+  "salt": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 2,
+    "durationTicks": 80,
+    "range": 12,
+    "radius": 1
+  },
+  "depth": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 1,
+    "durationTicks": 60,
+    "range": 16,
+    "radius": 16
+  },
+  "bubble": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 10,
+    "durationTicks": 40,
+    "range": 12,
+    "radius": 1
+  },
+  "ebb": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 4,
+    "durationTicks": 1,
+    "range": 12,
+    "radius": 2
+  },
+  "whirlpool": {
+    "cost": 20,
+    "castTicks": 36,
+    "cooldownTicks": 400,
+    "power": 1,
+    "durationTicks": 100,
+    "range": 16,
+    "radius": 5
+  },
+  "wave": {
+    "cost": 35,
+    "castTicks": 60,
+    "cooldownTicks": 1200,
+    "power": 5,
+    "durationTicks": 40,
+    "range": 12,
+    "radius": 4
+  },
+  "hunt": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 1,
+    "durationTicks": 160,
+    "range": 24,
+    "radius": 12
+  },
+  "lynx": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 2,
+    "durationTicks": 80,
+    "range": 1,
+    "radius": 1
+  },
+  "scent": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 120,
+    "range": 24,
+    "radius": 1
+  },
+  "bear": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 50,
+    "durationTicks": 60,
+    "range": 1,
+    "radius": 1
+  },
+  "falcon": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 2,
+    "durationTicks": 100,
+    "range": 1,
+    "radius": 1
+  },
+  "fox": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 8,
+    "durationTicks": 120,
+    "range": 8,
+    "radius": 1
+  },
+  "viper": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 50,
+    "durationTicks": 80,
+    "range": 1,
+    "radius": 1
+  },
+  "shoulder": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 2,
+    "durationTicks": 1,
+    "range": 6,
+    "radius": 3
+  },
+  "howl": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 20,
+    "durationTicks": 80,
+    "range": 8,
+    "radius": 8
+  },
+  "ancestor": {
+    "cost": 35,
+    "castTicks": 60,
+    "cooldownTicks": 1200,
+    "power": 2,
+    "durationTicks": 160,
+    "range": 8,
+    "radius": 1
+  },
+  "crack": {
+    "cost": 5,
+    "castTicks": 8,
+    "cooldownTicks": 80,
+    "power": 2,
+    "durationTicks": 1,
+    "range": 6,
+    "radius": 1
+  },
+  "step": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 4,
+    "durationTicks": 1,
+    "range": 4,
+    "radius": 1
+  },
+  "flash": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 20,
+    "range": 10,
+    "radius": 10
+  },
+  "iron": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 3,
+    "durationTicks": 80,
+    "range": 4,
+    "radius": 1
+  },
+  "wind": {
+    "cost": 10,
+    "castTicks": 16,
+    "cooldownTicks": 160,
+    "power": 1,
+    "durationTicks": 40,
+    "range": 5,
+    "radius": 5
+  },
+  "rumble": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 1,
+    "durationTicks": 40,
+    "range": 7,
+    "radius": 1.5
+  },
+  "fork": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 3,
+    "durationTicks": 1,
+    "range": 10,
+    "radius": 3
+  },
+  "rhythm": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 1,
+    "durationTicks": 60,
+    "range": 8,
+    "radius": 6
+  },
+  "conductor": {
+    "cost": 15,
+    "castTicks": 24,
+    "cooldownTicks": 240,
+    "power": 2,
+    "durationTicks": 80,
+    "range": 12,
+    "radius": 3
+  },
+  "wedge": {
+    "cost": 35,
+    "castTicks": 60,
+    "cooldownTicks": 1200,
+    "power": 3,
+    "durationTicks": 60,
+    "range": 12,
+    "radius": 3
+  }
+}

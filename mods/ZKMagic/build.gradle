@@ -1,0 +1,82 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	splitEnvironmentSourceSets()
+    runs {
+        magicClient {
+            client()
+            runDir "build/preview"
+            vmArg "-Dzkmagic.smoke=true"
+        }
+        magicTest {
+            server()
+            source sourceSets.test
+            runDir "build/gametest"
+            vmArg "-Dfabric-api.gametest"
+            vmArg "-Dfabric-api.gametest.report-file=${project.buildDir}/magic-tests.xml"
+        }
+    }
+
+	mods {
+		"zkmagic" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+}
+
+dependencies {
+    // Loom does not expose nested jars on the development classpath.
+    modRuntimeOnly files(zipTree("libs/IyVyrKj8.jar").matching { include "META-INF/jars/tiny-config-*.jar" }.singleFile)
+    modRuntimeOnly files("libs/7jtvrmVP.jar", "libs/WhVSA0mW.jar")
+    modImplementation files("libs/PITgFMUu.jar", "libs/IyVyrKj8.jar")
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+	}
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+
+tasks.register('verifyMagic', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.zkmagic.VerifyMagic'
+}
+check.dependsOn verifyMagic
+test { failOnNoDiscoveredTests = false; dependsOn verifyMagic }
