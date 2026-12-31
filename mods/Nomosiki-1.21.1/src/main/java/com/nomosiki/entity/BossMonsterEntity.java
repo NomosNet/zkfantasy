@@ -66,6 +66,14 @@ public abstract class BossMonsterEntity extends NomosikEntity implements GeoEnti
 		return 0.0;
 	}
 
+	protected int deathTicks() {
+		return DEATH_TICKS;
+	}
+
+	protected int attackMaxTicks() {
+		return ATTACK_MAX_TICKS;
+	}
+
 	@Override
 	protected boolean usesStarterGear() {
 		return false;
@@ -97,7 +105,7 @@ public abstract class BossMonsterEntity extends NomosikEntity implements GeoEnti
 	@Override
 	protected void tickDeath() {
 		this.deathTime++;
-		if (this.deathTime >= DEATH_TICKS && !this.level().isClientSide() && !this.isRemoved()) {
+		if (this.deathTime >= this.deathTicks() && !this.level().isClientSide() && !this.isRemoved()) {
 			this.level().broadcastEntityEvent(this, (byte) 60);
 			this.remove(Entity.RemovalReason.KILLED);
 		}
@@ -144,7 +152,7 @@ public abstract class BossMonsterEntity extends NomosikEntity implements GeoEnti
 				this.attackPlaying = false;
 				return PlayState.STOP;
 			}
-			boolean fresh = this.tickCount - this.attackStartTick <= ATTACK_MAX_TICKS;
+			boolean fresh = this.tickCount - this.attackStartTick <= this.attackMaxTicks();
 			if (this.attackPending) {
 				this.attackPending = false;
 				if (fresh) {

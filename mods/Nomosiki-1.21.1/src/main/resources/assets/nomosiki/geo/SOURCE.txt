@@ -4,3 +4,6 @@ They are not covered by the Nomosiki CC0 license.
 Models, textures and animations for the soul harvester and fire chaos are converted from Figura avatars.
 Rig and animations by Fortit. Soul Harvester model by Codex.
 They are not covered by the Nomosiki CC0 license.
+
+Model, textures and animations for the flesh golem are converted from Flesh_Golem_Pack.
+They are not covered by the Nomosiki CC0 license.

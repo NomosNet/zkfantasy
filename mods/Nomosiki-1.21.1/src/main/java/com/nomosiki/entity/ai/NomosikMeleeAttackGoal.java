@@ -17,12 +17,19 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class NomosikMeleeAttackGoal extends MeleeAttackGoal {
 	/** Vanilla melee is 20 ticks (1s). 32 ticks = one swing every 1.6s. */
-	private static final int ATTACK_INTERVAL_TICKS = 32;
+	private static final int DEFAULT_ATTACK_INTERVAL_TICKS = 32;
 	private final AtomicBoolean attackQueued = new AtomicBoolean();
 	private int attackCooldown;
 
 	public NomosikMeleeAttackGoal(PathfinderMob mob, double speedModifier, boolean followingTargetEvenIfNotSeen) {
 		super(mob, speedModifier, followingTargetEvenIfNotSeen);
+	}
+
+	private int attackIntervalTicks() {
+		if (this.mob instanceof NomosikEntity nomosik) {
+			return nomosik.meleeAttackIntervalTicks();
+		}
+		return DEFAULT_ATTACK_INTERVAL_TICKS;
 	}
 
 	@Override
@@ -41,7 +48,7 @@ public class NomosikMeleeAttackGoal extends MeleeAttackGoal {
 
 	@Override
 	protected void resetAttackCooldown() {
-		this.attackCooldown = this.adjustedTickDelay(ATTACK_INTERVAL_TICKS);
+		this.attackCooldown = this.adjustedTickDelay(this.attackIntervalTicks());
 	}
 
 	@Override

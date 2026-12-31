@@ -28,10 +28,20 @@ public abstract class BossMonsterRenderer<T extends BossMonsterEntity> extends G
 	private static final float PREVIEW_SCALE = 0.65F;
 	private static final String[] EMITTER_BONES = {"g1", "g2"};
 
+	private final float previewScale;
+	private final String[] emitterBones;
+
 	protected BossMonsterRenderer(EntityRendererProvider.Context context, BossMonsterModel<T> model) {
+		this(context, model, MODEL_SCALE, PREVIEW_SCALE, 0.9F, EMITTER_BONES);
+	}
+
+	protected BossMonsterRenderer(EntityRendererProvider.Context context, BossMonsterModel<T> model,
+			float modelScale, float previewScale, float shadowRadius, String[] emitterBones) {
 		super(context, model);
-		this.withScale(MODEL_SCALE);
-		this.shadowRadius = 0.9F;
+		this.previewScale = previewScale;
+		this.emitterBones = emitterBones;
+		this.withScale(modelScale);
+		this.shadowRadius = shadowRadius;
 		RenderType glow = RenderType.entityTranslucentEmissive(model.glowTexture());
 		this.addRenderLayer(new GeoRenderLayer<>(this) {
 			@Override
@@ -54,8 +64,8 @@ public abstract class BossMonsterRenderer<T extends BossMonsterEntity> extends G
 	public void scaleModelForRender(float widthScale, float heightScale, PoseStack poseStack, T animatable, BakedGeoModel model,
 									boolean isReRender, float partialTick, int packedLight, int packedOverlay) {
 		if (!isReRender && isPreview(animatable)) {
-			poseStack.translate(0.0F, animatable.getBbHeight() * (1.0F - PREVIEW_SCALE) / 2.0F, 0.0F);
-			poseStack.scale(PREVIEW_SCALE, PREVIEW_SCALE, PREVIEW_SCALE);
+			poseStack.translate(0.0F, animatable.getBbHeight() * (1.0F - this.previewScale) / 2.0F, 0.0F);
+			poseStack.scale(this.previewScale, this.previewScale, this.previewScale);
 		}
 		super.scaleModelForRender(widthScale, heightScale, poseStack, animatable, model, isReRender, partialTick, packedLight, packedOverlay);
 	}
@@ -67,14 +77,14 @@ public abstract class BossMonsterRenderer<T extends BossMonsterEntity> extends G
 		// The glow pass resets GeckoLib's base matrix, so emitters are read right after the main pass.
 		boolean track = !isReRender && buffer != null && !isPreview(animatable);
 		if (track) {
-			for (String name : EMITTER_BONES) {
+			for (String name : this.emitterBones) {
 				model.getBone(name).ifPresent(bone -> bone.setTrackingMatrices(true));
 			}
 		}
 		super.actuallyRender(poseStack, animatable, model, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
 		if (track) {
-			for (int i = 0; i < EMITTER_BONES.length; i++) {
-				GeoBone bone = model.getBone(EMITTER_BONES[i]).orElse(null);
+			for (int i = 0; i < this.emitterBones.length; i++) {
+				GeoBone bone = model.getBone(this.emitterBones[i]).orElse(null);
 				if (bone != null) {
 					Vector3d local = bone.getLocalPosition();
 					animatable.setEmitterOffset(i, new Vec3(local.x, local.y, local.z));

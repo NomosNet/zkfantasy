@@ -802,6 +802,11 @@ public class NomosikEntity extends PathfinderMob implements ExtendedScreenHandle
 		return true;
 	}
 
+	/** Ticks between melee swings. Infantry uses 32 (1.6 s). */
+	public int meleeAttackIntervalTicks() {
+		return 32;
+	}
+
 	@Override
 	public boolean wantsToPickUp(ItemStack stack) {
 		if (NomosikImmersiveMelodiesCompat.isInstrument(stack)

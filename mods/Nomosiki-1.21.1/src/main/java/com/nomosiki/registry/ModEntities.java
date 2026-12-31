@@ -7,6 +7,7 @@ import com.nomosiki.entity.BritishEntity;
 import com.nomosiki.entity.BossMonsterEntity;
 import com.nomosiki.entity.CaptainEntity;
 import com.nomosiki.entity.FireChaosEntity;
+import com.nomosiki.entity.FleshGolemEntity;
 import com.nomosiki.entity.SoulHarvesterEntity;
 import com.nomosiki.entity.KnightEntity;
 import com.nomosiki.entity.MermaidEntity;
@@ -232,6 +233,15 @@ public final class ModEntities {
 			.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
 			.clientTrackingRange(10)
 			.build(NomosikiMod.id("fire_chaos").toString()));
+	public static final EntityType<FleshGolemEntity> FLESH_GOLEM = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		NomosikiMod.id("flesh_golem"),
+		EntityType.Builder.of(FleshGolemEntity::new, MobCategory.CREATURE)
+			.sized(2.0F, 4.0F)
+			.eyeHeight(3.4F)
+			.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+			.clientTrackingRange(12)
+			.build(NomosikiMod.id("flesh_golem").toString()));
 
 	private ModEntities() {
 	}
@@ -261,6 +271,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(ABYSS_MERMAID, AbyssMermaidEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_HARVESTER, BossMonsterEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(FIRE_CHAOS, BossMonsterEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(FLESH_GOLEM, FleshGolemEntity.createAttributes());
 		registerGroundPlacement(NOMOSIK);
 		registerGroundPlacement(ARCHER);
 		registerGroundPlacement(KNIGHT);
@@ -285,6 +296,7 @@ public final class ModEntities {
 		registerGroundPlacement(ABYSS_MERMAID);
 		registerGroundPlacement(SOUL_HARVESTER);
 		registerGroundPlacement(FIRE_CHAOS);
+		registerGroundPlacement(FLESH_GOLEM);
 	}
 
 	private static <T extends net.minecraft.world.entity.Mob> void registerGroundPlacement(EntityType<T> type) {

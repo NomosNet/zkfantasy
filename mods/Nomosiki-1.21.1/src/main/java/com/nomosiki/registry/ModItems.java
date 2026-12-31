@@ -88,6 +88,9 @@ public final class ModItems {
 	public static final Item FIRE_CHAOS_SPAWN_EGG = register(
 		"fire_chaos_spawn_egg",
 		new SpawnEggItem(ModEntities.FIRE_CHAOS, 0x8A1A0A, 0xFF9A1F, new Item.Properties()));
+	public static final Item FLESH_GOLEM_SPAWN_EGG = register(
+		"flesh_golem_spawn_egg",
+		new SpawnEggItem(ModEntities.FLESH_GOLEM, 0x8B2E3A, 0x3DFFF0, new Item.Properties()));
 
 	private static final List<Item> ROSTER_SPAWN_EGGS = List.of(
 		NOMOSIK_SPAWN_EGG,
@@ -113,7 +116,8 @@ public final class ModItems {
 		MERMAID_SPAWN_EGG,
 		ABYSS_MERMAID_SPAWN_EGG,
 		SOUL_HARVESTER_SPAWN_EGG,
-		FIRE_CHAOS_SPAWN_EGG
+		FIRE_CHAOS_SPAWN_EGG,
+		FLESH_GOLEM_SPAWN_EGG
 	);
 
 	private ModItems() {

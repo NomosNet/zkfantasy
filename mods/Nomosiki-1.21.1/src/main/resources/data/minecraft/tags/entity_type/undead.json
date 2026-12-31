@@ -1,6 +1,7 @@
 {
 	"replace": false,
 	"values": [
-		"nomosiki:soul_harvester"
+		"nomosiki:soul_harvester",
+		"nomosiki:flesh_golem"
 	]
 }
