@@ -187,6 +187,12 @@ public class NomosikiModClient implements ClientModInitializer {
 
 		EntityRendererRegistry.register(ModEntities.ENT_ROOTS, EntRootsRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LUNAR_FIREBALL, LunarFireballRenderer::new);
+		EntityRendererRegistry.register(ModEntities.ORC_PROJECTILE, context ->
+			new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.6F, false));
+		EntityRendererRegistry.register(ModEntities.CYCLOPS, context ->
+			new OrcBeastRenderer(context, "cyclops", 1.18F, 0.46F, 1.05F));
+		EntityRendererRegistry.register(ModEntities.GOBLIN_SPIDER, context ->
+			new OrcBeastRenderer(context, "goblin_spider", 1.25F, 0.36F, 1.55F));
 		EntityRendererRegistry.register(ModEntities.ANCIENT_ENT, context ->
 			new ForestSpiritRenderer(context, "ancient_ent", 1.0F, 0.34F, 0.95F));
 
@@ -203,6 +209,9 @@ public class NomosikiModClient implements ClientModInitializer {
 		spawnEggs.remove(ModItems.ABYSS_MERMAID_SPAWN_EGG);
 		spawnEggs.remove(ModItems.SOUL_HARVESTER_SPAWN_EGG);
 		spawnEggs.remove(ModItems.FIRE_CHAOS_SPAWN_EGG);
+		spawnEggs.remove(ModItems.ORC_MAGE_SPAWN_EGG);
+		spawnEggs.remove(ModItems.CYCLOPS_SPAWN_EGG);
+		spawnEggs.remove(ModItems.GOBLIN_SPIDER_SPAWN_EGG);
 		spawnEggs.remove(ModItems.ANCIENT_ENT_SPAWN_EGG);
 		spawnEggs.remove(ModItems.LUNAR_CHIMERA_SPAWN_EGG);
 		spawnEggs.remove(ModItems.GREAT_HUNT_SPAWN_EGG);

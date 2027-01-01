@@ -2,6 +2,10 @@ package com.nomosiki.entity;
 
 import com.nomosiki.entity.ai.NomosikFormationCombat;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -16,6 +20,26 @@ import java.util.Locale;
 /** Monk formation and diplomacy, ZKMagic's public caster tags. */
 public final class MageEntity extends MonkEntity {
     public static final List<String> SCHOOLS = List.of("elf","human","demon","undead","atlantean","beastfolk","orc");
+
+    private static final EntityDataAccessor<Boolean> ORC =
+        SynchedEntityData.defineId(MageEntity.class, EntityDataSerializers.BOOLEAN);
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ORC, false);
+    }
+
+    @Override public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.getBoolean("OrcMage") || getTags().contains("zkmagic.ORC")) setSchool("orc");
+        else entityData.set(ORC, false);
+    }
+
+    public boolean isOrcMage() { return entityData.get(ORC); }
+
+    @Override public String getRaceTranslationKey() {
+        return isOrcMage() ? "nomosiki.race.orc" : super.getRaceTranslationKey();
+    }
 
     public MageEntity(EntityType<? extends MageEntity> type, Level level) {
         super(type, level);
@@ -40,6 +64,7 @@ public final class MageEntity extends MonkEntity {
     public void setSchool(String school) {
         if (!SCHOOLS.contains(school)) throw new IllegalArgumentException(school);
         for (String id : SCHOOLS) removeTag("zkmagic." + id.toUpperCase(Locale.ROOT));
+        entityData.set(ORC, school.equals("orc"));
         addTag("zk.mage");
         addTag("zkmagic." + school.toUpperCase(Locale.ROOT));
     }

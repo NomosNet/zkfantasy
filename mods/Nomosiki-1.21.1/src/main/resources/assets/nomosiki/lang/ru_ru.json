@@ -1,4 +1,11 @@
 {
+    "entity.nomosiki.cyclops": "Циклоп",
+    "entity.nomosiki.goblin_spider": "Гигантский паук с гоблинами",
+    "nomosiki.race.orc": "Орк",
+    "item.nomosiki.cyclops_spawn_egg": "Яйцо призыва: циклоп",
+    "item.nomosiki.goblin_spider_spawn_egg": "Яйцо призыва: гигантский паук с гоблинами",
+    "item.nomosiki.orc_mage_spawn_egg": "Яйцо призыва: маг орков",
+    "entity.nomosiki.orc_projectile": "Осадный снаряд",
     "entity.nomosiki.mage": "Маг",
     "item.nomosiki.mage_spawn_egg": "Яйцо призыва мага",
     "message.nomosiki.mages": "Маги школы %s — призвано %s",

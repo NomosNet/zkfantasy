@@ -212,3 +212,20 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+// Opt-in isolated Fabric tests. The release jar has no test classes or entrypoints.
+if (project.hasProperty('orcGameTest')) {
+	sourceSets.main.java.srcDir 'src/gametest/java'
+	processResources {
+		inputs.property 'orcGameTest', true
+		doLast {
+			def metadata = file("${destinationDir}/fabric.mod.json")
+			def manifest = new groovy.json.JsonSlurper().parse(metadata)
+			manifest.entrypoints['fabric-gametest'] = ['com.nomosiki.OrcGameTest']
+			metadata.text = groovy.json.JsonOutput.toJson(manifest)
+		}
+	}
+	loom.runs.server {
+		runDir 'build/orc-gametest'
+		vmArg '-Dfabric-api.gametest'
+	}
+}

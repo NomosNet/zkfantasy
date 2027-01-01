@@ -10,6 +10,8 @@ import com.nomosiki.entity.FireChaosEntity;
 import com.nomosiki.entity.ForestSpiritEntity;
 import com.nomosiki.entity.EntRoots;
 import com.nomosiki.entity.LunarFireball;
+import com.nomosiki.entity.OrcBeastEntity;
+import com.nomosiki.entity.OrcProjectile;
 import com.nomosiki.entity.FleshGolemEntity;
 import com.nomosiki.entity.SoulHarvesterEntity;
 import com.nomosiki.entity.KnightEntity;
@@ -300,6 +302,24 @@ public final class ModEntities {
 			.sized(1.8F, 1.5F).noSave().noSummon().clientTrackingRange(8)
 			.build(NomosikiMod.id("ent_roots").toString()));
 
+	public static final EntityType<OrcBeastEntity> CYCLOPS = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("cyclops"),
+		EntityType.Builder.<OrcBeastEntity>of(OrcBeastEntity::new, MobCategory.CREATURE)
+			.sized(2.2F, 3.55F).eyeHeight(3.12F).clientTrackingRange(12)
+			.build(NomosikiMod.id("cyclops").toString()));
+
+	public static final EntityType<OrcBeastEntity> GOBLIN_SPIDER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("goblin_spider"),
+		EntityType.Builder.<OrcBeastEntity>of(OrcBeastEntity::new, MobCategory.CREATURE)
+			.sized(3.3F, 3.1F).eyeHeight(1.35F).clientTrackingRange(12)
+			.build(NomosikiMod.id("goblin_spider").toString()));
+
+	public static final EntityType<OrcProjectile> ORC_PROJECTILE = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("orc_projectile"),
+		EntityType.Builder.<OrcProjectile>of(OrcProjectile::new, MobCategory.MISC)
+			.sized(0.35F, 0.35F).noSave().noSummon().clientTrackingRange(12).updateInterval(1)
+			.build(NomosikiMod.id("orc_projectile").toString()));
+
 	public static final EntityType<LunarFireball> LUNAR_FIREBALL = Registry.register(
 		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("lunar_fireball"),
 		EntityType.Builder.<LunarFireball>of(LunarFireball::new, MobCategory.MISC)
@@ -337,6 +357,8 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(ABYSS_MERMAID, AbyssMermaidEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_HARVESTER, BossMonsterEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(FIRE_CHAOS, BossMonsterEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(CYCLOPS, OrcBeastEntity.attributes(true));
+		FabricDefaultAttributeRegistry.register(GOBLIN_SPIDER, OrcBeastEntity.attributes(false));
 		FabricDefaultAttributeRegistry.register(ANCIENT_ENT, ForestSpiritEntity.Kind.ANCIENT_ENT.attributes());
 		FabricDefaultAttributeRegistry.register(LUNAR_CHIMERA, ForestSpiritEntity.Kind.LUNAR_CHIMERA.attributes());
 		FabricDefaultAttributeRegistry.register(GREAT_HUNT, ForestSpiritEntity.Kind.GREAT_HUNT.attributes());
@@ -365,6 +387,8 @@ public final class ModEntities {
 		registerGroundPlacement(ABYSS_MERMAID);
 		registerGroundPlacement(SOUL_HARVESTER);
 		registerGroundPlacement(FIRE_CHAOS);
+		registerGroundPlacement(CYCLOPS);
+		registerGroundPlacement(GOBLIN_SPIDER);
 		registerGroundPlacement(ANCIENT_ENT);
 		registerGroundPlacement(LUNAR_CHIMERA);
 		registerGroundPlacement(GREAT_HUNT);

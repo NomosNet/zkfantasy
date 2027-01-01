@@ -96,6 +96,8 @@ public class NomosikScreenHandler extends AbstractContainerMenu {
 					&& NomosikImmersiveMelodiesCompat.isInstrument(stack)) {
 					return true;
 				}
+				if (intended == EquipmentSlot.OFFHAND && owner.getType() == com.nomosiki.registry.ModEntities.CYCLOPS
+					&& stack.is(net.minecraft.world.item.Items.COBBLESTONE)) return true;
 				return owner.getEquipmentSlotForItem(stack) == intended;
 			}
 

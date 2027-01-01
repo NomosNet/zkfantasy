@@ -37,11 +37,17 @@ public abstract class BossMonsterRenderer<T extends BossMonsterEntity> extends G
 
 	protected BossMonsterRenderer(EntityRendererProvider.Context context, BossMonsterModel<T> model,
 			float modelScale, float previewScale, float shadowRadius, String[] emitterBones) {
+		this(context, model, modelScale, previewScale, shadowRadius, emitterBones, true);
+	}
+
+	protected BossMonsterRenderer(EntityRendererProvider.Context context, BossMonsterModel<T> model,
+			float modelScale, float previewScale, float shadowRadius, String[] emitterBones, boolean emissive) {
 		super(context, model);
 		this.previewScale = previewScale;
 		this.emitterBones = emitterBones;
 		this.withScale(modelScale);
 		this.shadowRadius = shadowRadius;
+		if (!emissive) return;
 		RenderType glow = RenderType.entityTranslucentEmissive(model.glowTexture());
 		this.addRenderLayer(new GeoRenderLayer<>(this) {
 			@Override

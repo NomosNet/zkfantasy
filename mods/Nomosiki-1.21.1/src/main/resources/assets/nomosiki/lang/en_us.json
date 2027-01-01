@@ -1,4 +1,11 @@
 {
+    "entity.nomosiki.cyclops": "Cyclops",
+    "entity.nomosiki.goblin_spider": "Giant Goblin Spider",
+    "nomosiki.race.orc": "Orc",
+    "item.nomosiki.cyclops_spawn_egg": "Cyclops Spawn Egg",
+    "item.nomosiki.goblin_spider_spawn_egg": "Giant Goblin Spider Spawn Egg",
+    "item.nomosiki.orc_mage_spawn_egg": "Orc Mage Spawn Egg",
+    "entity.nomosiki.orc_projectile": "Siege Projectile",
     "entity.nomosiki.mage": "Mage",
     "item.nomosiki.mage_spawn_egg": "Mage Spawn Egg",
     "message.nomosiki.mages": "Summoned %2$s mages of school %1$s",

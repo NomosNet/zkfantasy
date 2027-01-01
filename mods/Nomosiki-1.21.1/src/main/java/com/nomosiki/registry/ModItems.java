@@ -52,6 +52,13 @@ public final class ModItems {
 	public static final Item NINJA_SPAWN_EGG = register(
 		"ninja_spawn_egg",
 		new SpawnEggItem(ModEntities.NINJA, 0x1A1A1A, 0x8B1E2D, new Item.Properties()));
+	// Register the variant first so byId(MAGE) still returns the standard egg.
+	public static final Item ORC_MAGE_SPAWN_EGG = register("orc_mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0x63833B, 0xE2B74D, orcMageProperties()));
+	public static final Item CYCLOPS_SPAWN_EGG = register("cyclops_spawn_egg",
+		new SpawnEggItem(ModEntities.CYCLOPS, 0x407477, 0xFFB520, new Item.Properties()));
+	public static final Item GOBLIN_SPIDER_SPAWN_EGG = register("goblin_spider_spawn_egg",
+		new SpawnEggItem(ModEntities.GOBLIN_SPIDER, 0x352C46, 0xD87236, new Item.Properties()));
 	public static final Item MAGE_SPAWN_EGG = register("mage_spawn_egg",
 		new SpawnEggItem(ModEntities.MAGE, 0x44326E, 0xC19BFF, new Item.Properties()));
 	public static final Item MONK_SPAWN_EGG = register(
@@ -123,6 +130,9 @@ public final class ModItems {
 		SPANISH_SPAWN_EGG,
 		NINJA_SPAWN_EGG,
 		MAGE_SPAWN_EGG,
+		ORC_MAGE_SPAWN_EGG,
+		CYCLOPS_SPAWN_EGG,
+		GOBLIN_SPIDER_SPAWN_EGG,
 		MONK_SPAWN_EGG,
 		MONK_ARCHER_SPAWN_EGG,
 		MONK_CAVALRY_SPAWN_EGG,
@@ -141,6 +151,13 @@ public final class ModItems {
 		GREAT_HUNT_SPAWN_EGG,
 		FLESH_GOLEM_SPAWN_EGG
 	);
+
+	private static Item.Properties orcMageProperties() {
+		CompoundTag data = new CompoundTag();
+		data.putString("id", NomosikiMod.id("mage").toString());
+		data.putBoolean("OrcMage", true);
+		return new Item.Properties().component(DataComponents.ENTITY_DATA, CustomData.of(data));
+	}
 
 	private ModItems() {
 	}

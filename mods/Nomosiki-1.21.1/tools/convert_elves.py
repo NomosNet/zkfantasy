@@ -30,7 +30,7 @@ def emissive_atlas(name, model):
     atlas.save(ASSETS / f"textures/entity/{name}_e.png")
 
 
-def convert(name, path):
+def convert(name, path, *, emissive=True):
     model = json.loads(path.read_text(encoding="utf-8"))
     geometry, names = bb.convert_geometry(model, name, 0)
     bones = geometry["minecraft:geometry"][0]["bones"]
@@ -53,7 +53,7 @@ def convert(name, path):
     bb.write_json(ASSETS / f"animations/{name}.animation.json",
                   {"format_version": "1.8.0", "animations": animations})
     bb.write_texture(ASSETS / f"textures/entity/{name}.png", model["textures"][0])
-    if name not in ("great_hunt", "riding_stag"):
+    if emissive and name not in ("great_hunt", "riding_stag"):
         emissive_atlas(name, model)
     print(name, len(bones), len(animations))
 

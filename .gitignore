@@ -49,3 +49,17 @@ world/session.lock
 
 # Loose dependency copies next to a mod. Vendored jars belong in libs/.
 /mods/*/*.jar
+
+# Python caches and local backups
+__pycache__/
+*.pyc
+*.bak
+
+# Local third-party clones, not part of this repository
+/vendor/
+/mods/SpellEngine/
+/mods/irons-spells-n-spellbooks/
+/mods/Nomosiki-1.21.1/idea/
+
+# Local test world copy of the datapack
+/map/world/
