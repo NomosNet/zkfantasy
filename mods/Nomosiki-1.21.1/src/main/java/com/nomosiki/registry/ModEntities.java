@@ -7,6 +7,9 @@ import com.nomosiki.entity.BritishEntity;
 import com.nomosiki.entity.BossMonsterEntity;
 import com.nomosiki.entity.CaptainEntity;
 import com.nomosiki.entity.FireChaosEntity;
+import com.nomosiki.entity.ForestSpiritEntity;
+import com.nomosiki.entity.EntRoots;
+import com.nomosiki.entity.LunarFireball;
 import com.nomosiki.entity.FleshGolemEntity;
 import com.nomosiki.entity.SoulHarvesterEntity;
 import com.nomosiki.entity.KnightEntity;
@@ -243,6 +246,48 @@ public final class ModEntities {
 			.clientTrackingRange(12)
 			.build(NomosikiMod.id("flesh_golem").toString()));
 
+	public static final EntityType<ForestSpiritEntity> ANCIENT_ENT = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		NomosikiMod.id("ancient_ent"),
+		EntityType.Builder.<ForestSpiritEntity>of((type, level) ->
+			new ForestSpiritEntity(type, level, ForestSpiritEntity.Kind.ANCIENT_ENT), MobCategory.CREATURE)
+			.sized(2.1F, 5.0F)
+			.eyeHeight(4.0F)
+			.clientTrackingRange(12)
+			.build(NomosikiMod.id("ancient_ent").toString()));
+
+	public static final EntityType<ForestSpiritEntity> LUNAR_CHIMERA = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		NomosikiMod.id("lunar_chimera"),
+		EntityType.Builder.<ForestSpiritEntity>of((type, level) ->
+			new ForestSpiritEntity(type, level, ForestSpiritEntity.Kind.LUNAR_CHIMERA), MobCategory.CREATURE)
+			.sized(1.0F, 1.75F)
+			.eyeHeight(1.48F)
+			.clientTrackingRange(12)
+			.build(NomosikiMod.id("lunar_chimera").toString()));
+
+	public static final EntityType<ForestSpiritEntity> GREAT_HUNT = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		NomosikiMod.id("great_hunt"),
+		EntityType.Builder.<ForestSpiritEntity>of((type, level) ->
+			new ForestSpiritEntity(type, level, ForestSpiritEntity.Kind.GREAT_HUNT), MobCategory.CREATURE)
+			.sized(1.1F, 2.25F)
+			.eyeHeight(1.95F)
+			.clientTrackingRange(12)
+			.build(NomosikiMod.id("great_hunt").toString()));
+
+	public static final EntityType<EntRoots> ENT_ROOTS = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("ent_roots"),
+		EntityType.Builder.<EntRoots>of(EntRoots::new, MobCategory.MISC)
+			.sized(1.8F, 1.5F).noSave().noSummon().clientTrackingRange(8)
+			.build(NomosikiMod.id("ent_roots").toString()));
+
+	public static final EntityType<LunarFireball> LUNAR_FIREBALL = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("lunar_fireball"),
+		EntityType.Builder.<LunarFireball>of(LunarFireball::new, MobCategory.MISC)
+			.sized(0.45F, 0.45F).noSave().noSummon().clientTrackingRange(8).updateInterval(1)
+			.build(NomosikiMod.id("lunar_fireball").toString()));
+
 	private ModEntities() {
 	}
 
@@ -271,6 +316,9 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(ABYSS_MERMAID, AbyssMermaidEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_HARVESTER, BossMonsterEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(FIRE_CHAOS, BossMonsterEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ANCIENT_ENT, ForestSpiritEntity.Kind.ANCIENT_ENT.attributes());
+		FabricDefaultAttributeRegistry.register(LUNAR_CHIMERA, ForestSpiritEntity.Kind.LUNAR_CHIMERA.attributes());
+		FabricDefaultAttributeRegistry.register(GREAT_HUNT, ForestSpiritEntity.Kind.GREAT_HUNT.attributes());
 		FabricDefaultAttributeRegistry.register(FLESH_GOLEM, FleshGolemEntity.createAttributes());
 		registerGroundPlacement(NOMOSIK);
 		registerGroundPlacement(ARCHER);
@@ -296,6 +344,9 @@ public final class ModEntities {
 		registerGroundPlacement(ABYSS_MERMAID);
 		registerGroundPlacement(SOUL_HARVESTER);
 		registerGroundPlacement(FIRE_CHAOS);
+		registerGroundPlacement(ANCIENT_ENT);
+		registerGroundPlacement(LUNAR_CHIMERA);
+		registerGroundPlacement(GREAT_HUNT);
 		registerGroundPlacement(FLESH_GOLEM);
 	}
 

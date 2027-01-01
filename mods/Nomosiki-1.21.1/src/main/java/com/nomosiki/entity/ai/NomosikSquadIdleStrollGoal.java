@@ -1,5 +1,6 @@
 package com.nomosiki.entity.ai;
 
+import com.nomosiki.entity.ForestSpiritEntity;
 import com.nomosiki.entity.NomosikEntity;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 
@@ -14,7 +15,8 @@ public class NomosikSquadIdleStrollGoal extends WaterAvoidingRandomStrollGoal {
 
 	@Override
 	public boolean canUse() {
-		if (this.nomosik.getSquadFormationTarget() != null) {
+		if (this.nomosik.getSquadFormationTarget() != null
+			|| (this.nomosik instanceof ForestSpiritEntity spirit && spirit.waitingToRest())) {
 			return false;
 		}
 		if (this.nomosik.isRidingHeldSeat()) {
@@ -25,7 +27,8 @@ public class NomosikSquadIdleStrollGoal extends WaterAvoidingRandomStrollGoal {
 
 	@Override
 	public boolean canContinueToUse() {
-		if (this.nomosik.getSquadFormationTarget() != null) {
+		if (this.nomosik.getSquadFormationTarget() != null
+			|| (this.nomosik instanceof ForestSpiritEntity spirit && spirit.waitingToRest())) {
 			return false;
 		}
 		if (this.nomosik.isRidingHeldSeat()) {

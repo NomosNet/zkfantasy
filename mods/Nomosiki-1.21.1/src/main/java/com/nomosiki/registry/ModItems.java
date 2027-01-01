@@ -92,6 +92,18 @@ public final class ModItems {
 		"flesh_golem_spawn_egg",
 		new SpawnEggItem(ModEntities.FLESH_GOLEM, 0x8B2E3A, 0x3DFFF0, new Item.Properties()));
 
+	public static final Item ANCIENT_ENT_SPAWN_EGG = register(
+		"ancient_ent_spawn_egg",
+		new SpawnEggItem(ModEntities.ANCIENT_ENT, 0x57402C, 0x80AF49, new Item.Properties()));
+
+	public static final Item LUNAR_CHIMERA_SPAWN_EGG = register(
+		"lunar_chimera_spawn_egg",
+		new SpawnEggItem(ModEntities.LUNAR_CHIMERA, 0x352D60, 0xBCEDFF, new Item.Properties()));
+
+	public static final Item GREAT_HUNT_SPAWN_EGG = register(
+		"great_hunt_spawn_egg",
+		new SpawnEggItem(ModEntities.GREAT_HUNT, 0x25394A, 0xFFDE91, new Item.Properties()));
+
 	private static final List<Item> ROSTER_SPAWN_EGGS = List.of(
 		NOMOSIK_SPAWN_EGG,
 		ARCHER_SPAWN_EGG,
@@ -117,6 +129,9 @@ public final class ModItems {
 		ABYSS_MERMAID_SPAWN_EGG,
 		SOUL_HARVESTER_SPAWN_EGG,
 		FIRE_CHAOS_SPAWN_EGG,
+		ANCIENT_ENT_SPAWN_EGG,
+		LUNAR_CHIMERA_SPAWN_EGG,
+		GREAT_HUNT_SPAWN_EGG,
 		FLESH_GOLEM_SPAWN_EGG
 	);
 

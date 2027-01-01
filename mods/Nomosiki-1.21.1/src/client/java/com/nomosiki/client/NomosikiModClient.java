@@ -182,6 +182,17 @@ public class NomosikiModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.FIRE_CHAOS, FireChaosRenderer::new);
 		EntityRendererRegistry.register(ModEntities.FLESH_GOLEM, FleshGolemRenderer::new);
 
+		EntityRendererRegistry.register(ModEntities.ENT_ROOTS, EntRootsRenderer::new);
+		EntityRendererRegistry.register(ModEntities.LUNAR_FIREBALL, LunarFireballRenderer::new);
+		EntityRendererRegistry.register(ModEntities.ANCIENT_ENT, context ->
+			new ForestSpiritRenderer(context, "ancient_ent", 1.0F, 0.34F, 0.95F));
+
+		EntityRendererRegistry.register(ModEntities.LUNAR_CHIMERA, context ->
+			new ForestSpiritRenderer(context, "lunar_chimera", 1.0F, 0.85F, 0.5F));
+
+		EntityRendererRegistry.register(ModEntities.GREAT_HUNT, context ->
+			new ForestSpiritRenderer(context, "great_hunt", 1.0F, 0.56F, 0.55F));
+
 		// Custom portrait textures must not use SpawnEggItem shell/spot tinting.
 		// Mermaid and boss eggs use the vanilla two-tone template, so they keep the item colors.
 		List<Item> spawnEggs = new ArrayList<>(ModItems.playableUnitSpawnEggs());
@@ -189,6 +200,9 @@ public class NomosikiModClient implements ClientModInitializer {
 		spawnEggs.remove(ModItems.ABYSS_MERMAID_SPAWN_EGG);
 		spawnEggs.remove(ModItems.SOUL_HARVESTER_SPAWN_EGG);
 		spawnEggs.remove(ModItems.FIRE_CHAOS_SPAWN_EGG);
+		spawnEggs.remove(ModItems.ANCIENT_ENT_SPAWN_EGG);
+		spawnEggs.remove(ModItems.LUNAR_CHIMERA_SPAWN_EGG);
+		spawnEggs.remove(ModItems.GREAT_HUNT_SPAWN_EGG);
 		spawnEggs.remove(ModItems.FLESH_GOLEM_SPAWN_EGG);
 		ColorProviderRegistry.ITEM.register((stack, tintIndex) -> -1, spawnEggs.toArray(Item[]::new));
 
