@@ -21,32 +21,41 @@ final class Squad {
     static void tick(){
         mages.removeIf(e->!e.isAlive()||e.isRemoved());
         for(var e:mages){
-            if((Casting.now(e)+e.getId())%10!=0||school(e)==null||Ritual.busy(e)||!(e instanceof Mob mob))continue;
+            if((Casting.now(e)+e.getId())%10!=0||school(e)==null||Ritual.busy(e)||!(e instanceof Mob mob)||mob.isNoAi())continue;
             var tags=e.getTags();if(tags.contains("zk.off")||tags.contains("zk.retreat"))continue;
             if(Casting.state(e).active!=null)continue;
             var w=(ServerLevel)e.level();
             var target=mob.getTarget();
+            if(target!=null&&(!target.isAlive()||Cast.ally(e,target)||!e.hasLineOfSight(target)))target=null;
+            if(target!=null)mob.getLookControl().setLookAt(target,40,40);
             boolean defend=tags.contains("zk.save");
-            boolean arrows=!w.getEntitiesOfClass(AbstractArrow.class,e.getBoundingBox().inflate(6)).isEmpty();
+            boolean arrows=!w.getEntitiesOfClass(AbstractArrow.class,e.getBoundingBox().inflate(6),a->a.getDeltaMovement().lengthSqr()>.01).isEmpty();
             var allies=w.getEntitiesOfClass(LivingEntity.class,e.getBoundingBox().inflate(6),a->Cast.ally(e,a)&&a.isAlive()&&e.hasLineOfSight(a));
             var hurt=allies.stream().filter(a->a.getHealth()<a.getMaxHealth()*.5&&!Casting.reserved(a))
                 .min(Comparator.comparingDouble(LivingEntity::getHealth)).orElse(null);
             switch(school(e)){
                 case HUMAN->{
                     if(hurt!=null&&castNpc(e,"hands",hurt))continue;
+                    if(!defend&&target!=null&&castNpc(e,"judgment",target))continue;
+                    if(target!=null&&castNpc(e,"word",e))continue;
                     for(var a:allies)if(a.hasEffect(MobEffects.POISON)||a.hasEffect(MobEffects.WEAKNESS)){castNpc(e,"incense",a);break;}
                 }
                 case ELF->{if(arrows&&castNpc(e,"orbit",e))continue;if(!defend&&target!=null)castNpc(e,"polar",target);}
-                case DEMON->{if(!defend&&target!=null)castNpc(e,Combat.has(target,"ember")?"collect":"ember",target);}
+                case DEMON->{
+                    if(defend||target==null)continue;
+                    var enemy=target;
+                    boolean branded=Combat.marks.stream().anyMatch(m->m.e==enemy&&m.x.c==e&&m.id.equals("ember"));
+                    if(!branded||!castNpc(e,"collect",target))castNpc(e,"ember",target);
+                }
                 case DWARF->{if(arrows)castNpc(e,"rivet",e);else if(tags.contains("zk.withdraw"))castNpc(e,"smoke",e);}
                 case UNDEAD->{
                     if(e.getHealth()<e.getMaxHealth()&&!Graves.near(e,8).isEmpty()&&castNpc(e,"shell",e))continue;
                     if(!defend&&target!=null)castNpc(e,"chill",target);
                 }
-                case ATLANTEAN->{if(tags.contains("zk.withdraw"))castNpc(e,"mist",e);else if(!defend&&target!=null&&target.isInWater())castNpc(e,"harpoon",target);}
+                case ATLANTEAN->{if(tags.contains("zk.withdraw"))castNpc(e,"mist",e);else if(!defend&&target!=null)castNpc(e,"harpoon",target);}
                 case BEASTFOLK->{if(hurt!=null&&castNpc(e,"shoulder",hurt))continue;if(!defend&&target!=null)castNpc(e,"hunt",target);}
                 case ORC->{if(arrows&&castNpc(e,"wind",e))continue;
-                    var s=Casting.states.get(target);if(!defend&&s!=null&&(s.active!=null||s.opened>=0))castNpc(e,"crack",target);}
+                    if(!defend&&target!=null)castNpc(e,"crack",target);}
             }
         }
     }

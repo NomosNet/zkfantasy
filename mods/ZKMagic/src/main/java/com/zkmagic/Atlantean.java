@@ -18,10 +18,6 @@ import static java.lang.Math.*;
 
 final class Atlantean {
 
-    static boolean harpoon(Cast x){
-        x.line(x.c.getEyePosition(),x.mid(x.t));x.hit(x.t,x.power);
-        x.push(x.t,x.start,x.t.isInWater()?-Settings.value("harpoonWet"):-Settings.value("harpoonDry"));return true;
-    }
     static boolean mist(Cast x){return Demon.fog(x);}
     static boolean pearl(Cast x){x.status(x.t,MobEffects.WATER_BREATHING,x.duration);return true;}
     static boolean crest(Cast x){

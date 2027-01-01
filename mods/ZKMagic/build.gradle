@@ -37,6 +37,13 @@ loom {
 }
 
 dependencies {
+    // Optional local integration run, using the neighbour's already mapped development jars.
+    if (project.hasProperty("nomosikiDev")) {
+        runtimeOnly files(project.property("nomosikiDev"))
+        runtimeOnly fileTree("../Nomosiki-1.21.1/.gradle/loom-cache/remapped_mods") {
+            include "**/geckolib-fabric-1.21.1-*-4.7.7.jar"
+        }
+    }
     // Loom does not expose nested jars on the development classpath.
     modRuntimeOnly files(zipTree("libs/IyVyrKj8.jar").matching { include "META-INF/jars/tiny-config-*.jar" }.singleFile)
     modRuntimeOnly files("libs/7jtvrmVP.jar", "libs/WhVSA0mW.jar")

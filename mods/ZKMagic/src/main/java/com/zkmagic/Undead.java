@@ -18,7 +18,6 @@ import static java.lang.Math.*;
 
 final class Undead {
 
-    static boolean chill(Cast x){Demon.bolt(x,x.t,false);return true;}
     static boolean shell(Cast x){
         if(Graves.take(x,1,false).isEmpty())return false;
         Human.shield(x,x.c);return true;

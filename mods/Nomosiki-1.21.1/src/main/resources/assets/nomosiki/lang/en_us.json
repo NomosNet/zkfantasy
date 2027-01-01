@@ -1,4 +1,13 @@
 {
+    "entity.nomosiki.mage": "Mage",
+    "item.nomosiki.mage_spawn_egg": "Mage Spawn Egg",
+    "message.nomosiki.mages": "Summoned %2$s mages of school %1$s",
+    "message.nomosiki.mage_unavailable": "Requires ZKMagic and a valid school from the command suggestions.",
+    "message.nomosiki.squad.stag_space": "The 25 riders need clear ground ahead. Try an open field.",
+    "message.nomosiki.squad.stag_cavalry": "Mounted stag archers summoned: %s of 25",
+  "entity.nomosiki.riding_stag": "Riding Stag",
+  "entity.nomosiki.stag_archer": "Elven Stag Archer",
+  "item.nomosiki.riding_stag_spawn_egg": "Riding Stag Spawn Egg",
     "gui.zk.theme.sakura": "Sakura",
     "gui.zk.theme.lacquer": "Lacquer",
     "entity.nomosiki.archer": "Ashigaru Archer",

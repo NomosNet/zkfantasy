@@ -43,14 +43,14 @@ public final class NomosikiHorseMount {
 		if (!needsExternalMount(rider)) {
 			return;
 		}
-		Mob mount = createMount(level);
+		Mob mount = rider.getType() == com.nomosiki.registry.ModEntities.STAG_ARCHER
+			? com.nomosiki.registry.ModEntities.RIDING_STAG.create(level) : createMount(level);
 		if (mount == null) {
 			return;
 		}
 		mount.moveTo(rider.getX(), rider.getY(), rider.getZ(), rider.getYRot(), rider.getXRot());
 		prepareMount(mount);
-		level.addFreshEntity(mount);
-		rider.startRiding(mount, true);
+		if (level.addFreshEntity(mount) && !rider.startRiding(mount, true)) mount.discard();
 	}
 
 	/**
@@ -69,7 +69,7 @@ public final class NomosikiHorseMount {
 			dismountKeepMount(rider);
 			return;
 		}
-		if (vehicle.getType() == EntityType.HORSE && isNomosikiMountEntity(vehicle)) {
+		if ((vehicle.getType() == EntityType.HORSE || vehicle instanceof RidingStagEntity) && isNomosikiMountEntity(vehicle)) {
 			if (vehicle instanceof Mob mob && mob.getTarget() != null) {
 				mob.setTarget(null);
 			}
@@ -109,7 +109,8 @@ public final class NomosikiHorseMount {
 		double radiusSqr, Set<Integer> claimedHorseIds) {
 		AABB box = rider.getBoundingBox().inflate(radius);
 		List<AbstractHorse> horses = level.getEntitiesOfClass(AbstractHorse.class, box,
-			horse -> isFreeMountCandidate(horse) && !claimedHorseIds.contains(horse.getId()));
+			horse -> (horse instanceof RidingStagEntity) == (rider.getType() == com.nomosiki.registry.ModEntities.STAG_ARCHER)
+				&& isFreeMountCandidate(horse) && !claimedHorseIds.contains(horse.getId()));
 		AbstractHorse nearest = null;
 		double nearestDist = radiusSqr;
 		for (AbstractHorse horse : horses) {
@@ -123,7 +124,7 @@ public final class NomosikiHorseMount {
 	}
 
 	private static boolean isFreeMountCandidate(AbstractHorse horse) {
-		return horse.getType() == EntityType.HORSE
+		return (horse.getType() == EntityType.HORSE || horse instanceof RidingStagEntity)
 			&& horse.isAlive()
 			&& !horse.isRemoved()
 			&& horse.getPassengers().isEmpty()

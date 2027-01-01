@@ -47,7 +47,7 @@ final class Effects {
         add("falling",ELF,"156","Падающая звезда",NODE,new Balance(15,24,240,6,40,24,3),Elf::falling);
         add("guide",ELF,"317","Путеводный свет",NODE,new Balance(15,24,240,50,400,24,12),Elf::guide);
         add("hunter",ELF,"11738","Созвездие Охотника",NODE,new Balance(35,60,1200,4,120,24,16),Elf::hunter);
-        add("ember",DEMON,"1","Уголь должника",FOE,new Balance(5,8,80,2,120,18,1),Demon::ember);
+        add("ember",DEMON,"1","Уголь должника",FOE,new Balance(5,8,80,2,120,18,1),Shots::launch);
         add("collect",DEMON,"14","Взыскание",FOE,new Balance(10,16,160,3,1,16,1),Demon::collect);
         add("signature",DEMON,"26","Кровавая подпись",SELF,new Balance(10,16,160,2,400,16,6),Demon::signature);
         add("sulfur",DEMON,"33","Серная завеса",POINT,new Balance(10,16,160,1,80,12,4),Demon::sulfur);
@@ -67,7 +67,7 @@ final class Effects {
         add("wire",DWARF,"wire","Сигнальная струна",POINT,new Balance(0,16,160,1,600,8,0.6),Dwarf::wire);
         add("breech",DWARF,"breech","Печатный затвор",SELF,new Balance(0,16,160,3,1,1,1),Dwarf::breech);
         add("bastion",DWARF,"bastion","Бастион на колёсах",POINT,new Balance(0,60,1200,15,240,6,2.5),Dwarf::bastion);
-        add("chill",UNDEAD,"1","Холод склепа",FOE,new Balance(5,8,80,2,40,18,1),Undead::chill);
+        add("chill",UNDEAD,"1","Холод склепа",FOE,new Balance(5,8,80,2,40,18,1),Shots::launch);
         add("shell",UNDEAD,"23","Костяной панцирь",GRAVE,new Balance(10,16,160,4,200,8,1),Undead::shell);
         add("hand",UNDEAD,"32","Рука из земли",GRAVE,new Balance(10,16,160,1,20,12,2),Undead::hand);
         add("wisp",UNDEAD,"34","Блуждающий огонёк",GRAVE,new Balance(10,16,160,1,100,24,1),Undead::wisp);
@@ -77,7 +77,7 @@ final class Effects {
         add("fence",UNDEAD,"2227","Костяная ограда",GRAVE,new Balance(20,36,400,3,100,10,1),Undead::fence);
         add("order",UNDEAD,"3653","Неоконченный приказ",GRAVE,new Balance(20,36,400,3,160,12,4),Undead::order);
         add("watch",UNDEAD,"35678","Мёртвый караул",GRAVE,new Balance(35,60,1200,3,240,12,2),Undead::watch);
-        add("harpoon",ATLANTEAN,"1","Гарпун",FOE,new Balance(5,8,80,2,1,18,1),Atlantean::harpoon);
+        add("harpoon",ATLANTEAN,"1","Гарпун",FOE,new Balance(5,8,80,2,1,18,1),Shots::launch);
         add("mist",ATLANTEAN,"2","Морской туман",POINT,new Balance(5,8,80,1,120,16,5),Atlantean::mist);
         add("pearl",ATLANTEAN,"34","Жемчужина воздуха",ALLY,new Balance(10,16,160,1,400,12,1),Atlantean::pearl);
         add("crest",ATLANTEAN,"13","Скользящий гребень",SELF,new Balance(10,16,160,8,1,8,1),Atlantean::crest);

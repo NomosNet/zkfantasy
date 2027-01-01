@@ -66,8 +66,40 @@ final class Fx {
         for(var p:PlayerLookup.tracking(e))net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p,message);
         if(e instanceof ServerPlayer p)net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p,message);
     }
+    // Nomosiki's mage entity events: gather, thrust and abort. No hard dependency.
+    static void magePose(LivingEntity caster,int event){
+        if(caster.getTags().contains("zk.mage") &&
+            net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(caster.getType()).toString().equals("nomosiki:mage"))
+            caster.level().broadcastEntityEvent(caster,(byte)event);
+    }
+    static void charge(Cast x,long tick){
+        if(Settings.intensity<=0)return;
+        var forward=x.c.getLookAngle();
+        var side=forward.cross(new Vec3(0,1,0)).normalize();
+        var center=x.c.getEyePosition().add(forward.scale(.82)).add(0,-.18,0);
+        for(int i=0;i<6;i++){
+            double a=tick*.31+i*PI/3;
+            var p=center.add(side.scale(.31*cos(a))).add(forward.cross(side).scale(.31*sin(a)));
+            dot(x.w,x.school,p);
+        }
+    }
+    static void flight(Cast x,Vec3 from,Vec3 to,int tick){
+        if(Settings.intensity<=0)return;
+        var packet=new Flight(x.id,from,to,tick,(float)Settings.intensity);
+        for(var player:PlayerLookup.around(x.w,from,48))
+            if(net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(player,Flight.ID))
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,packet);
+    }
     static void release(Cast x){
-        burst(x.w,x.school,x.point);
+        magePose(x.c,102);
+        if(Shots.BOLTS.contains(x.id)){
+            burst(x.w,x.school,x.c.getEyePosition().add(x.c.getLookAngle().scale(.8)));
+            x.sound(x.c.position(),switch(x.id){
+                case "harpoon" -> SoundEvents.TRIDENT_THROW.value();
+                case "chill" -> SoundEvents.SNOWBALL_THROW;
+                default -> SoundEvents.BLAZE_SHOOT;
+            });
+        }else burst(x.w,x.school,x.point);
         x.sound(x.start,switch(x.school){
             case HUMAN->SoundEvents.BELL_BLOCK; case ELF->SoundEvents.AMETHYST_CLUSTER_BREAK;
             case DEMON->SoundEvents.BLAZE_SHOOT; case DWARF->SoundEvents.PISTON_EXTEND;

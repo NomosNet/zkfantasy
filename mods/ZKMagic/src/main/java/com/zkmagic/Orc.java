@@ -19,7 +19,8 @@ import static java.lang.Math.*;
 final class Orc {
 
     static void lightning(Cast x,LivingEntity e,double amount){
-        x.line(x.c.getEyePosition(),x.mid(e));x.hit(e,amount);
+        if(e==x.t)x.line(x.c.getEyePosition(),x.mid(e));
+        x.hit(e,amount);
         var m=Combat.get(e,"conductor");
         if(m!=null){
             Combat.marks.remove(m);x.ring(e.position(),m.x.r);

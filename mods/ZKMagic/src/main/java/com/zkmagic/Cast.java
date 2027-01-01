@@ -26,6 +26,7 @@ final class Cast {
     final LivingEntity c,t;
     final ServerLevel w;
     final String id;
+    boolean freeAim;
     final Balance b;
     final School school;
     final Vec3 start,dir,side,point;
@@ -114,7 +115,10 @@ final class Cast {
         move(e,e.position().subtract(from).multiply(1,0,1).normalize().scale(d));
     }
     void sound(Vec3 p,SoundEvent s){w.playSound(null,BlockPos.containing(p),s,SoundSource.PLAYERS,1,1);}
-    void line(Vec3 a,Vec3 b){Fx.line(w,school,a,b);}
+    void line(Vec3 a,Vec3 b){
+        if(Shots.RAYS.contains(id))Fx.flight(this,a,b,0);
+        else Fx.line(w,school,a,b);
+    }
     void ring(Vec3 p,double radius){Fx.ring(w,school,p,radius);}
     void run(int ticks,int step,IntPredicate fn,Runnable end){Timeline.add(this,ticks,step,fn,end);}
     boolean run(int step,IntPredicate fn){run(duration,step,fn,()->{});return true;}

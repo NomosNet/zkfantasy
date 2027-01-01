@@ -30,8 +30,9 @@ final class Elf {
         nodes.add(n);return true;
     }
     static boolean polar(Cast x){
-        x.line(x.c.getEyePosition(),x.point);
+        x.line(x.c.getEyePosition(),x.t==x.c?x.point:x.mid(x.t));
         if(x.t!=x.c){x.hit(x.t,x.power);return true;}
+        if(x.freeAim&&x.c.pick(x.range,1,false).getType()==HitResult.Type.MISS)return true;
         return !x.w.getBlockState(x.block).isAir()&&node(x,x.point);
     }
     static boolean dust(Cast x){return x.zone(5,e->{if(x.foe(e))Combat.mark(x,e,"dust",(int)x.power);});}

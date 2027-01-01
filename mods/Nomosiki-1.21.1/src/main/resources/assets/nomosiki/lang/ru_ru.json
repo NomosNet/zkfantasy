@@ -1,4 +1,13 @@
 {
+    "entity.nomosiki.mage": "Маг",
+    "item.nomosiki.mage_spawn_egg": "Яйцо призыва мага",
+    "message.nomosiki.mages": "Маги школы %s — призвано %s",
+    "message.nomosiki.mage_unavailable": "Нужны ZKMagic и допустимая школа из подсказки команды.",
+    "message.nomosiki.squad.stag_space": "Для 25 всадниц нужна свободная площадка перед вами. Попробуйте на открытой местности.",
+    "message.nomosiki.squad.stag_cavalry": "Призвано всадниц на оленях: %s из 25",
+  "entity.nomosiki.riding_stag": "Ездовой олень",
+  "entity.nomosiki.stag_archer": "Эльфийская всадница",
+  "item.nomosiki.riding_stag_spawn_egg": "Яйцо призыва ездового оленя",
     "gui.zk.theme.sakura": "Сакура",
     "gui.zk.theme.lacquer": "Лак",
     "entity.nomosiki.archer": "Асигару-лучник",

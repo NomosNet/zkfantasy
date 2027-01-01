@@ -278,6 +278,38 @@ public final class SquadCommands {
 									ctx.getSource(),
 									StringArgumentType.getString(ctx, "from"),
 									StringArgumentType.getString(ctx, "to")))))))
+				.then(Commands.literal("mages")
+                    .requires(source -> source.hasPermission(2))
+                    .then(Commands.argument("school",StringArgumentType.word())
+                        .suggests((ctx,builder)->SharedSuggestionProvider.suggest(com.nomosiki.entity.MageEntity.SCHOOLS,builder))
+                        .then(Commands.argument("count",IntegerArgumentType.integer(1,NomosikSquad.MAX_MEMBERS))
+                            .executes(ctx -> {
+                                String school=StringArgumentType.getString(ctx,"school").toLowerCase(Locale.ROOT);
+                                if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("zkmagic")
+                                        || !com.nomosiki.entity.MageEntity.SCHOOLS.contains(school)) {
+                                    ctx.getSource().sendFailure(Component.translatable("message.nomosiki.mage_unavailable"));
+                                    return 0;
+                                }
+                                int n=SquadTestSpawn.spawnMages(ctx.getSource().getPlayerOrException(),school,IntegerArgumentType.getInteger(ctx,"count"));
+                                if(n<=0) {
+                                    ctx.getSource().sendFailure(Component.translatable("message.nomosiki.squad.spawn_test_failed"));
+                                    return 0;
+                                }
+                                ctx.getSource().sendSuccess(()->Component.translatable("message.nomosiki.mages",school,n),true);
+                                return n;
+                            }))))
+                .then(Commands.literal("stag_cavalry")
+					.requires(source -> source.hasPermission(2))
+					.executes(ctx -> {
+						int count = SquadTestSpawn.spawnStagCavalry(ctx.getSource().getPlayerOrException());
+						if (count <= 0) {
+							ctx.getSource().sendFailure(Component.translatable(count == -2
+								? "message.nomosiki.squad.stag_space" : "message.nomosiki.squad.spawn_test_failed"));
+							return 0;
+						}
+						ctx.getSource().sendSuccess(() -> Component.translatable("message.nomosiki.squad.stag_cavalry", count), true);
+						return count;
+					}))
 				.then(Commands.literal("spawn_test")
 					.requires(source -> source.hasPermission(2))
 					.executes(ctx -> runSpawnTest(ctx, "infantry", 10, null))

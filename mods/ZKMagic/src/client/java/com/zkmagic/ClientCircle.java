@@ -41,8 +41,8 @@ final class ClientCircle extends Screen {
 
     protected void init() {
         cx=width/2; cy=height/2;
-        r=min(112,min(width/4,(height-84)/2));
-        size=max(10,r/6);
+        r=max(36,min(126,min(width*3/10,(height-72)/2)));
+        size=max(6,r*14/128);
     }
 
     public boolean isPauseScreen() { return false; }
@@ -61,13 +61,15 @@ final class ClientCircle extends Screen {
         if (button==0) finish("");
         return true;
     }
-    private int x(int i) { return cx+(int)round(r*sin(i*PI/4)); }
-    private int y(int i) { return cy-(int)round(r*cos(i*PI/4)); }
+    private static final int[] ANGLES={0,2,4,6,1,5,7,3};
+    private int radius(int i){return r*(i<4?99:i<6?67:36)/128;}
+    private int x(int i) { return cx+(int)round(radius(i)*sin(ANGLES[i]*PI/4)); }
+    private int y(int i) { return cy-(int)round(radius(i)*cos(ANGLES[i]*PI/4)); }
 
     public void mouseMoved(double mx,double my) {
         hover=-1;
-        if (hypot(mx-cx,my-cy)<r*.40) last=-1;
-        for (int i=0;i<8;i++) if (hypot(mx-x(i),my-y(i))<=size+3) {
+        if (hypot(mx-cx,my-cy)<r*.115) last=-1;
+        for (int i=0;i<8;i++) if (hypot(mx-x(i),my-y(i))<=size+1) {
             hover=i;
             if(last!=i && sequence.length()<8){
                 if((mask&(1<<i))==0){sound(net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH,1);last=i;return;}
@@ -99,39 +101,30 @@ final class ClientCircle extends Screen {
         }
     }
 
-    private void rune(GuiGraphics g,int x,int y,int n,int s,boolean lit) {
-        for (int k=-s;k<=s;k++) {
+    private void rune(GuiGraphics g,int x,int y,int n,int s,boolean lit,boolean open) {
+        for(int k=-s;k<=s;k++){
             int w=min(s,s*3/2-abs(k));
-            g.fill(x-w,y+k,x+w+1,y+k+1,lit?0xff344359:0xff101523);
+            g.fill(x-w,y+k,x+w+1,y+k+1,lit?0xff443958:0xff101523);
         }
-        polygon(g,x,y,s*1.07,8,1,PI/8,lit?0xffffffff:ink);
-        if(n<0) return;
-        int a=s*2/3, color=lit?0xffffffff:ink;
-        line(g,x,y-a,x,y+a,color);
-        if(n==0 || n==4) polygon(g,x,y-a/3,a*.62,4,1,0,color);
-        if(n==1 || n==5) polygon(g,x,y,a*.8,6,2,PI/2,color);
-        if(n==2 || n==6) {
-            line(g,x-a,y-a,x,y,color);
-            line(g,x+a,y-a,x,y,color);
-        }
-        if(n==3 || n==7) polygon(g,x,y,a,3,1,-PI/2,color);
-        if(n>=4) line(g,x-a,y+a/2,x+a,y+a/2,color);
+        int tone=n<4?ink:n<6?0xff67e7e1:0xffffb64b;
+        polygon(g,x,y,s*(n<4?1.06:1.24),n<4?12:4,1,0,lit?0xffffffff:open?tone:0xff625d72);
+        if(n<0)return;
+        if(!open)g.setColor(.32f,.32f,.32f,1);
+        int d=max(8,s*3/2);
+        var icon=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("zkmagic",
+            "textures/rune/"+race.toLowerCase(Locale.ROOT)+(n+1)+".png");
+        g.blit(icon,x-d/2,y-d/2,d,d,0,0,21,21,21,21);
+        if(!open)g.setColor(1,1,1,1);
     }
 
     public void render(GuiGraphics g,int mx,int my,float delta) {
         g.fill(0,0,width,height,0x50040918);
-        int dim=(ink&0xffffff)|0x88000000;
-        double phase=(System.nanoTime()%60000000000L)*PI/30000000000L;
-        polygon(g,cx,cy,r,80,1,0,ink);
-        polygon(g,cx,cy,r*.91,80,1,0,dim);
-        polygon(g,cx,cy,r*.73,8,race.equals("HUMAN")?2:3,phase,ink);
-        polygon(g,cx,cy,r*.52,32,1,0,dim);
-        for(int i=0;i<64;i++) {
-            double a=i*PI/32;
-            double l=i%4==0?.79:.86;
-            line(g,cx+(int)(cos(a)*r*l),cy+(int)(sin(a)*r*l),
-                cx+(int)(cos(a)*r*.9),cy+(int)(sin(a)*r*.9),dim);
-        }
+        int frame=ClientVisuals.atlasFrame(age);
+        int w=r*5/4;
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        g.blit(ClientVisuals.texture(race),cx-w,cy-r,w*2,r*2,(frame%4)*320,(frame/4)*256,320,256,1280,1024);
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
         int px=cx,py=cy;
         for(int j=0;j<sequence.length();j++) {
             int n=sequence.charAt(j)-'1';
@@ -141,16 +134,12 @@ final class ClientCircle extends Screen {
         line(g,px,py,mx,my,ink);
         for(int i=0;i<8;i++) {
             boolean open=(mask&(1<<i))!=0;
-            rune(g,x(i),y(i),-1,size,open&&i==hover);
-            if(!open)g.setColor(.24f,.24f,.24f,1);
-            g.blit(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("zkmagic","textures/rune/"+race.toLowerCase(Locale.ROOT)+(i+1)+".png"),x(i)-8,y(i)-8,0,0,16,16,16,16);
-            g.setColor(1,1,1,1);
+            rune(g,x(i),y(i),i,size,open&&(i==hover||sequence.indexOf('1'+i)>=0),open);
             int n=i<sequence.length()?sequence.charAt(i)-'1':-1;
-            rune(g,cx-84+i*24,14,n,9,n>=0);
+            rune(g,cx-84+i*24,14,n,9,n>=0,true);
         }
-        g.fill(cx-39,cy-11,cx+40,cy+12,0xe5091121);
-        g.drawCenteredString(font,hover<0?tr(race):(mask&(1<<hover))!=0?names[hover]:tr("locked"),cx,cy-9,ink);
-        g.drawCenteredString(font,spark+" ✦",cx,cy+2,0xffffffff);
+        g.drawCenteredString(font,hover<0?tr(race):(mask&(1<<hover))!=0?names[hover]:tr("locked"),cx,height-35,ink);
+        g.drawCenteredString(font,spark+" ✦",cx,cy-4,0xffffffff);
         String label=sequence.isEmpty()?tr("draw"):tr("error");
         int color=sequence.isEmpty()?ink:0xffff6554;
         if(recipes.keySet().stream().anyMatch(s->s.startsWith(sequence)))color=ink;
@@ -160,11 +149,11 @@ final class ClientCircle extends Screen {
             int cd=Integer.parseInt(a[3])-age;
             if(cd>0){label+=" · "+tr("cd")+" "+(cd+19)/20;color=0xffff6554;}
             if(Integer.parseInt(spark)<Integer.parseInt(a[2])){label+=" · "+tr("low");color=0xffff6554;}
-            g.fill(cx-36,cy+13,cx-36+min(72,age*72/Integer.parseInt(a[4])),cy+15,color);
+            g.fill(cx-36,height-38,cx-36+min(72,age*72/max(1,Integer.parseInt(a[4]))),height-36,color);
         }else if(color==ink&&!sequence.isEmpty())label=sequence;
         for(var rec:details.values())if(rec[1].equals("formula"))label=Component.translatable("zk.formula",rec[0]).getString();
         if(a!=null&&!a[1].equals("formula")&&Effects.aims.containsKey(a[1]))
-            g.blit(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("zkmagic","textures/ability/"+a[1]+".png"),cx-8,cy-30,0,0,16,16,16,16);
+            g.blit(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("zkmagic","textures/ability/"+a[1]+".png"),cx+102,6,0,0,16,16,16,16);
         g.drawCenteredString(font,label,cx,height-23,color);
         g.drawCenteredString(font,tr("controls"),cx,height-11,0xffeeeeee);
     }

@@ -18,12 +18,14 @@ import com.nomosiki.entity.AshigaruArtilleristEntity;
 import com.nomosiki.entity.MonkArcherEntity;
 import com.nomosiki.entity.MonkCavalryEntity;
 import com.nomosiki.entity.MonkEntity;
+import com.nomosiki.entity.MageEntity;
 import com.nomosiki.entity.NinjaEntity;
 import com.nomosiki.entity.AshigaruMusketeerEntity;
 import com.nomosiki.entity.BritishMusketeerEntity;
 import com.nomosiki.entity.SpanishArtilleristEntity;
 import com.nomosiki.entity.SamuraiMusketeerEntity;
 import com.nomosiki.entity.NomadEntity;
+import com.nomosiki.entity.RidingStagEntity;
 import com.nomosiki.entity.NomosikEntity;
 import com.nomosiki.entity.SamuraiArcherCavalryEntity;
 import com.nomosiki.entity.SamuraiArcherEntity;
@@ -65,6 +67,17 @@ public final class ModEntities {
 			.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
 			.clientTrackingRange(10)
 			.build(NomosikiMod.id("knight").toString()));
+	public static final EntityType<RidingStagEntity> RIDING_STAG = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("riding_stag"),
+		EntityType.Builder.of(RidingStagEntity::new, MobCategory.CREATURE)
+			.sized(EntityType.HORSE.getWidth(), EntityType.HORSE.getHeight()).eyeHeight(1.52F)
+			.passengerAttachments(RidingStagEntity.SEAT_HEIGHT).clientTrackingRange(10)
+			.build(NomosikiMod.id("riding_stag").toString()));
+	public static final EntityType<NomadEntity> STAG_ARCHER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("stag_archer"),
+		EntityType.Builder.of(NomadEntity::new, MobCategory.CREATURE)
+			.sized(0.6F, 1.8F).vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+			.clientTrackingRange(10).build(NomosikiMod.id("stag_archer").toString()));
 	public static final EntityType<NomadEntity> NOMAD = Registry.register(
 		BuiltInRegistries.ENTITY_TYPE,
 		NomosikiMod.id("nomad"),
@@ -129,7 +142,12 @@ public final class ModEntities {
 			.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
 			.clientTrackingRange(10)
 			.build(NomosikiMod.id("ninja").toString()));
-	public static final EntityType<MonkEntity> MONK = Registry.register(
+	public static final EntityType<MageEntity> MAGE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("mage"),
+        EntityType.Builder.of(MageEntity::new, MobCategory.CREATURE).sized(0.6F,1.8F)
+            .vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT).clientTrackingRange(10)
+            .build(NomosikiMod.id("mage").toString()));
+    public static final EntityType<MonkEntity> MONK = Registry.register(
 		BuiltInRegistries.ENTITY_TYPE,
 		NomosikiMod.id("monk"),
 		EntityType.Builder.of(MonkEntity::new, MobCategory.CREATURE)
@@ -296,6 +314,8 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(ARCHER, ArcherEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(KNIGHT, NomosikEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(NOMAD, NomadEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(STAG_ARCHER, NomadEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(RIDING_STAG, RidingStagEntity.createBaseHorseAttributes());
 		FabricDefaultAttributeRegistry.register(SAMURAI, SamuraiEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SAMURAI_ARCHER, SamuraiArcherEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SAMURAI_CAVALRY, SamuraiCavalryEntity.createAttributes());
@@ -303,6 +323,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(BRITISH, BritishEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SPANISH, SpanishEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(NINJA, NinjaEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(MAGE, MageEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(MONK, MonkEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(MONK_ARCHER, MonkArcherEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(MONK_CAVALRY, MonkCavalryEntity.createAttributes());

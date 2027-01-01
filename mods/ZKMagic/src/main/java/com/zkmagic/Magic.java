@@ -37,6 +37,8 @@ public final class Magic implements ModInitializer {
         FabricLoader.getInstance().getEntrypoints("zkmagic",Extension.class).forEach(Extension::register);
         frozen=true;Gear.init();Fx.init();
         PayloadTypeRegistry.playS2C().register(Shape.ID,Shape.CODEC);
+        PayloadTypeRegistry.playS2C().register(Visual.ID,Visual.CODEC);
+        PayloadTypeRegistry.playS2C().register(Flight.ID,Flight.CODEC);
         PayloadTypeRegistry.playC2S().register(Wire.ID,Wire.CODEC);
         PayloadTypeRegistry.playS2C().register(Wire.ID,Wire.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Wire.ID,(msg,ctx)->Casting.input(ctx.player(),msg.text()));

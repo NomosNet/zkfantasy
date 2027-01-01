@@ -12,9 +12,10 @@ public class VerifyMagic {
         return JsonParser.parseString(Files.readString(root.resolve(path+".json"))).getAsJsonObject();
     }
     static void check(boolean ok,String message){if(!ok)throw new AssertionError(message);}
-    static void image(String name)throws Exception{
+    static void image(String name)throws Exception{ image(name,16,16); }
+    static void image(String name,int width,int height)throws Exception{
         var file=root.resolve("assets/zkmagic/textures/"+name+".png");
-        var img=javax.imageio.ImageIO.read(file.toFile());check(img.getWidth()==16&&img.getHeight()==16,name);
+        var img=javax.imageio.ImageIO.read(file.toFile());check(img.getWidth()==width&&img.getHeight()==height,name);
     }
     static void rejects(Runnable action){
         try{action.run();throw new AssertionError("invalid input accepted");}catch(IllegalArgumentException expected){}
@@ -29,6 +30,7 @@ public class VerifyMagic {
         int runes=0;
         var devices=new ArrayList<>(List.of("charge","plate"));
         for(var school:School.values()){
+            image("seal/"+school.name().toLowerCase(Locale.ROOT),1280,1024);
             var recipes=new HashSet<String>();
             var state=new Casting.State(school);
             check(state.mask==3&&state.book.size()==1&&state.ready.size()==1,"starter");
@@ -38,6 +40,10 @@ public class VerifyMagic {
                 check(example.has(id)&&a.defaults().equals(Settings.values.get(id)),id);
                 check(ru.get("zk."+id).getAsString().equals(a.name())&&ru.has("zk."+id+".desc"),id);
                 image("ability/"+id);
+                try(var input=Files.newInputStream(root.resolve("assets/zkmagic/animations/"+id+".zkm"))){
+                    var frames=SpellMesh.read(input).frames();
+                    check(Arrays.stream(frames).skip(1).anyMatch(f->!Arrays.equals(f.vertices(),frames[0].vertices())),id+" animation");
+                }
                 if(school==School.DWARF){devices.add(id);check(a.defaults().cost()==0,id);}
                 else check(a.recipe().matches("[1-8]{1,5}"),id);
                 check(Effects.high.contains(id)==(recipes.size()==10),id);
@@ -47,7 +53,7 @@ public class VerifyMagic {
             if(school==School.DWARF)continue;
             for(int i=1;i<=8;i++){
                 check(ru.has("zk."+school+"."+i),"rune "+school+i);
-                image("rune/"+school.name().toLowerCase(Locale.ROOT)+i);runes++;
+                image("rune/"+school.name().toLowerCase(Locale.ROOT)+i,21,21);runes++;
             }
         }
         for(String id:List.of("ember","chill")){
@@ -56,7 +62,8 @@ public class VerifyMagic {
         }
         check(runes==56&&devices.size()==12,"assets");
         for(var id:devices){
-            image("item/"+id);
+            int size=spells.containsKey(id)?64:16;
+            image("item/"+id,size,size);
             check(ru.has("item.zkmagic."+id)&&json("assets/zkmagic/models/item/"+id).has("textures"),id);
             check(json("data/zkmagic/recipe/"+id).getAsJsonObject("result").get("id").getAsString().equals("zkmagic:"+id),id);
         }

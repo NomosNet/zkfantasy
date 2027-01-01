@@ -10,57 +10,150 @@
 #atlas strong{color:var(--tone);display:block}
 @media(max-width:900px){#atlas{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:460px){#atlas{grid-template-columns:repeat(2,1fr)}}
+
+nav{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:5px}
+nav button{padding:9px 3px;font-size:15px}
+nav img{width:25px;vertical-align:middle;image-rendering:pixelated;margin-right:4px}
+select{font:inherit;background:#202333;color:#fff;padding:9px;width:100%;border:1px solid #494b66;border-radius:4px}
+#atlas button{overflow-wrap:anywhere;font-size:12px;padding:8px 3px}
+#atlas.devices{grid-template-columns:repeat(5,1fr)}
+@media(max-width:600px){#atlas.devices{grid-template-columns:repeat(2,1fr)}}
+main{margin:8px auto}article{padding:20px;min-width:0}article p{font-size:15px}h1{font-size:26px}
+a{color:var(--ink)}[hidden]{display:none}
+
+#controls,#viewbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+#viewbar a{margin-left:auto}#controls input{accent-color:var(--ink);flex:1;min-width:80px}
+#controls button,#viewbar button{font-size:14px;padding:8px 12px}
+#models{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0 20px}
+#models button{font-size:13px;padding:4px 3px 9px;overflow-wrap:anywhere;line-height:1.25}
+#models i{display:block;width:100%;aspect-ratio:5/4;background:url('rune-study/models.png') no-repeat;background-size:1000% 800%;image-rendering:pixelated;margin-bottom:6px}
+#models button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+#controls[hidden]{display:none}
+canvas.inspect{touch-action:none;cursor:grab}canvas.inspect:active{cursor:grabbing}
+@media(max-width:600px){#models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<main><header><b>ZKMAGIC &nbsp; / &nbsp; ТРИ КОЛЬЦА</b><nav><button>Орбита</button><button>Полярная звезда</button><button>Возложение рук</button><button>Падающая звезда</button><button>Созвездие Охотника</button></nav></header>
+<main><header><b>ZKMAGIC &nbsp; / &nbsp; ТРИ КОЛЬЦА</b><a href="rune-study/seals.png" target="_blank">Сравнить печати ↗</a><a href="rune-study/preview.png" target="_blank">Все 66 значков ↗</a><nav></nav></header>
+<div id="viewbar"><button id="inspect">3D-модель</button><button id="circle">Печать</button><button id="prev" aria-label="Предыдущая модель">←</button><button id="next" aria-label="Следующая модель">→</button><a href="rune-study/models.png" target="_blank">Все 80 моделей ↗</a></div>
 <section><canvas width="320" height="256" aria-label="Пиксельный круг с восемью рунами"></canvas>
-<article><small id="race"></small><h1></h1><div id="formula"></div><p id="desc"></p><div style="color:var(--ink)">○ 1–4 · Обычные</div><div style="color:#67e7e1">◇ 5–6 · Необычные</div><div style="color:#ffb64b">✦ 7–8 · Легендарные</div><p>Нажми руны по порядку или введи цифры. Повторную руну нажми дважды.</p></article></section>
+<article><small id="race"></small><h1></h1><select aria-label="Выбрать заклинание или устройство"></select><div id="formula"></div><p id="desc"></p><div id="legend"><div style="color:var(--ink)">○ 1–4 · Обычные</div><div style="color:#67e7e1">◇ 5–6 · Необычные</div><div style="color:#ffb64b">✦ 7–8 · Легендарные</div></div><p id="pattern" style="color:var(--ink)"></p><p id="hint"></p></article></section>
+<div id="controls"><button id="pause">Пауза</button><input id="time" type="range" min="0" max="1000" value="0" aria-label="Момент анимации"><button id="spin" aria-pressed="false">Автоповорот</button><button id="minus" aria-label="Уменьшить">−</button><button id="plus" aria-label="Увеличить">+</button><button id="home">Сброс камеры</button></div>
 <footer><button id="play">Показать каст</button><button id="reset">Сбросить</button><span id="info"></span></footer>
-<div id="atlas"></div></main>
+<h3 id="series"></h3><div id="models"></div><small id="items"></small><div id="atlas"></div></main>
+<script src="rune-study/models.js"></script>
+<script src="rune-study/seals.js"></script>
+<script src="rune-study/catalog.js"></script>
 <script>
-const $=s=>document.querySelector(s), canvas=$('canvas'),g=canvas.getContext('2d'),tabs=[...document.querySelectorAll('nav button')]
-const spells=[
-['14','Два кристалла расходятся с печати и вращаются вокруг мага. При перехвате стрелы один раскалывается. По оставшимся кристаллам видно, сколько ударов выдержит защита.'],
-['1','В центре собирается вытянутая звезда. В момент выпуска она сжимается до точки, оставляя тонкий луч. При попадании в блок там остаётся звёздный узел.'],
-['23','На время трёхсекундной молитвы вокруг союзника поднимаются золотые пластины. В конце они смыкаются в венец.'],
-['156','Обычная руна задаёт цель. Две необычные собирают звезду. Через две секунды она падает на узел.'],
-['11738','Дважды нажми 1. Руна 7 зажигает внутреннее кольцо. Вернись к 3 и замкни печать руной 8. Три узла соединятся в созвездие.']]
+const $=s=>document.querySelector(s), canvas=$('canvas'),g=canvas.getContext('2d')
+let race,spells,device
+let inspect=true,paused=false,spin=false,phase=0,previous=0,yaw=.42,pitch=.32,zoom=1,drag=null
+const period=()=>({hunter:6000,wedge:3000,rhythm:3000,falling:2400,furnace:5000,orbit:5000,whirlpool:5000}[spells[id][3]]||3200)
+function view(enabled){
+ inspect=enabled;reset()
+ $('#inspect').setAttribute('aria-pressed',inspect)
+ $('#circle').setAttribute('aria-pressed',!inspect)
+ $('#controls').hidden=!inspect
+ $('#legend').hidden=inspect||device
+ canvas.classList.toggle('inspect',inspect)
+ canvas.setAttribute('aria-label',inspect?'Объёмная модель · '+spells[id][2]:seals[race.key][0])
+ $('#pattern').textContent=inspect?'Перетаскивай модель для поворота. Ползунок останавливает сцену на выбранном кадре.':seals[race.key][1]
+ $('#hint').textContent=inspect?'Длительность показа условная. Сменить сцену можно стрелками или в галерее ниже.':device?'Дворфы используют механизмы без рун.':'Нажимай знаки на круге, карточки внизу или цифры 1–8. Белый ободок показывает следующий шаг.'
+ $('#info').textContent=inspect?'3D · '+(id+1)+' / 10':device?'Мастерская':'Выбор рун'
+}
+function pause(value){paused=value;$('#pause').textContent=paused?'Продолжить':'Пауза'}
+function home(){yaw=.42;pitch=.32;zoom=1;spin=false;$('#spin').setAttribute('aria-pressed',false)}
+$('#inspect').onclick=()=>view(true)
+$('#circle').onclick=()=>view(false)
+$('#prev').onclick=()=>select((id+9)%10)
+$('#next').onclick=()=>select((id+1)%10)
+$('#pause').onclick=()=>pause(!paused)
+$('#time').oninput=e=>{pause(true);phase=Number(e.target.value)/1000}
+$('#spin').onclick=()=>{$('#spin').setAttribute('aria-pressed',spin=!spin)}
+$('#minus').onclick=()=>zoom=Math.max(.5,zoom-.2)
+$('#plus').onclick=()=>zoom=Math.min(2.5,zoom+.2)
+$('#home').onclick=home
+canvas.onpointerdown=e=>{if(inspect){drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}}
+canvas.onpointermove=e=>{if(inspect&&drag){
+ yaw+=(e.clientX-drag[0])*.012
+ pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.012))
+ drag=[e.clientX,e.clientY]
+}}
+canvas.onlostpointercapture=()=>drag=null
+
+const tabs=catalog.map((entry,j)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<img alt="" src="rune-study/'+entry.key+([1,4,1,3,3,1,2,6][j])+'.png">'+entry.title
+ b.onclick=()=>choose(j)
+ $('nav').append(b)
+ return b
+})
 let id,ink,seq,start,auto,images,warning=0
 const tau=Math.PI*2,round=Math.round
 const tier=i=>i<4?0:i<6?1:2, color=i=>[ink,'#67e7e1','#ffb64b'][tier(i)]
 function formula(){
- $('#formula').innerHTML=[...spells[id][0]].map((n,i)=>'<span style="color:'+color(n-1)+';text-decoration:'+(i<seq.length?'underline':'none')+'">'+n+'</span>').join(' → ')
+ $('#formula').innerHTML=device?'':[...spells[id][0]].map((n,i)=>'<span style="color:'+color(n-1)+';text-decoration:'+(i<seq.length?'underline':'none')+'">'+n+'</span>').join(' → ')
 }
-function reset(){seq='';start=auto=warning=0;$('#info').textContent='Выбор рун';formula()}
+function reset(){seq='';start=auto=warning=0;$('#info').textContent=device?'Мастерская':'Выбор рун';formula()}
 function select(i){
- id=i;reset();ink=i===2?'#ffcb53':'#c3a3ff'
- document.body.style.setProperty('--ink',ink)
- tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
- $('h1').textContent=tabs[i].textContent;$('#race').textContent=i===2?'ЛЮДИ  /  СВЕТ':'ЭЛЬФЫ  /  ЗВЁЗДЫ'
- $('#desc').textContent=spells[i][1];formula()
- const names=(i===2?'Слово Свет Дух Щит Искупление Благословение Суд Божество':'Звезда Пыль Луч Орбита Комета Гравитация Созвездие Сверхновая').split(' ')
+ id=i;phase=0;pause(false)
+ Array.from($('#models').children).forEach((el,k)=>el.setAttribute('aria-pressed',k===i))
+ $('select').selectedIndex=i
+ $('h1').textContent=spells[i][2]
+ $('#desc').textContent=spells[i][1]
+ view(inspect)
+ if(device)Array.from($('#atlas').children).forEach((el,k)=>el.setAttribute('aria-pressed',k===i))
+}
+function choose(index){
+ race=catalog[index];spells=race.spells;device=race.key==='dwarf'
+ ink=race.ink;document.body.style.setProperty('--ink',ink)
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===index))
+ $('#race').textContent=race.title.toUpperCase()+' / '+seals[race.key][0].toUpperCase()
+ $('#pattern').textContent=seals[race.key][1]
+ canvas.setAttribute('aria-label',seals[race.key][0])
+ $('#circle').textContent=device?'Мастерская':'Печать'
+ $('#play').textContent=device?'Запустить устройство':'Показать каст'
+ $('#series').textContent=race.title+' · '+(device?'Устройства':'Заклинания')
+ $('#items').textContent=device?'ДЕТАЛИ МАСТЕРСКОЙ':'РУНЫ'
+ $('#models').replaceChildren()
+ spells.forEach((v,j)=>{
+   const card=document.createElement('button'),pic=document.createElement('i')
+   pic.style.backgroundPosition=(j*100/9)+'% '+(index*100/7)+'%'
+   card.textContent=v[2];card.prepend(pic)
+   card.onclick=()=>{inspect=true;select(j);canvas.scrollIntoView({block:'center',behavior:'smooth'})}
+   $('#models').append(card)
+ })
+ $('select').replaceChildren(...spells.map(v=>new Option(v[2]+(device?'':' · '+v[0]))))
  $('#atlas').replaceChildren()
- images=names.map((name,j)=>{
-   let a=new Image(),button=document.createElement('button')
-   a.src='rune-study/'+(i===2?'human':'elf')+(j+1)+'.png';a.alt=''
-   button.style.setProperty('--tone',color(j))
+ $('#atlas').classList.toggle('devices',device)
+ images=race.names.map((name,j)=>{
+   const a=new Image(),button=document.createElement('button')
+   a.src='rune-study/'+race.key+(j+1)+'.png';a.alt=''
+   button.style.setProperty('--tone',device?ink:color(j))
    button.innerHTML='<strong>'+(j+1)+'</strong>'+name
-   button.prepend(a);button.onclick=()=>{auto=0;enter(j+1,performance.now())}
+   button.prepend(a);button.onclick=()=>{auto=0;if(device)select(j);else{if(inspect)view(false);enter(j+1,performance.now())}}
    $('#atlas').append(button)
    return a
  })
+ select(index===1?1:device?0:9)
 }
-tabs.forEach((b,i)=>b.onclick=()=>select(i));select(4)
+$('select').onchange=e=>select(e.target.selectedIndex)
+choose(0)
 function enter(n,t){
- if(start)return
+ if(device||start)return
  if(!spells[id][0].startsWith(seq+n)){warning=t+300;$('#info').textContent='Попробуй руну '+spells[id][0][seq.length];return}
  seq+=n;formula();$('#info').textContent='Введено · '+seq
  if(seq===spells[id][0])start=t
 }
-$('#play').onclick=()=>{reset();auto=performance.now()+400}
-$('#reset').onclick=reset
-onkeydown=e=>{if(e.key==='Escape')reset();if(/^[1-8]$/.test(e.key)){auto=0;enter(e.key,performance.now())}}
+$('#play').onclick=()=>{view(false);if(device)start=performance.now();else auto=performance.now()+400}
+$('#reset').onclick=()=>{phase=0;pause(false);home();view(inspect)}
+onkeydown=e=>{
+ if(e.target?.matches?.('input,select')||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==='Escape')view(false)
+ if(e.key==='ArrowRight')$('#next').onclick()
+ if(e.key==='ArrowLeft')$('#prev').onclick()
+ if(!device&&/^[1-8]$/.test(e.key)){if(inspect)view(false);auto=0;enter(e.key,performance.now())}
+}
 function pos(i,r=[99,67,36][tier(i)]){let b=[0,2,4,6,1,5,7,3][i]*tau/8;return [round(160+r*Math.sin(b)),round(128-r*Math.cos(b))]}
-canvas.onclick=e=>{for(let i=0;i<8;i++){let [x,y]=pos(i);if(Math.hypot(x-e.offsetX*320/canvas.clientWidth,y-e.offsetY*256/canvas.clientHeight)<17){auto=0;enter(i+1,performance.now())}}}
+canvas.onclick=e=>{if(inspect)return;if(device){start=performance.now();return}for(let i=0;i<8;i++){let [x,y]=pos(i);if(Math.hypot(x-e.offsetX*320/canvas.clientWidth,y-e.offsetY*256/canvas.clientHeight)<17){auto=0;enter(i+1,performance.now())}}}
 function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(round(x),round(y),w,h)}
 function line(x,y,u,v,c){let n=Math.max(1,Math.ceil(Math.hypot(u-x,v-y)));for(let i=0;i<=n;i++)box(x+(u-x)*i/n,y+(v-y)*i/n,1,1,c)}
 function star(x,y,r,c){box(x-r,y,r*2+1,1,c);box(x,y-r,1,2*r+1,c);box(x,y,1,1,'white')}
@@ -75,27 +168,38 @@ for(let j=0;j<3;j++)for(let x=0;x<320;x+=4){
  if(rand()<.24){let h=round(rand()*10+Math.abs(x-160)/12);for(let k=0;k<h;k++){let w=2+2*Math.floor(k/4);box(x-w,y+(k-h)*4,2*w,4,c)}}
 }
 bg.getContext('2d').drawImage(canvas,0,0);g.imageSmoothingEnabled=false
-function gem(x,y,r,a){
- let p=Array.from({length:4},(_,i)=>[r*Math.cos(a+i*tau/4),r*Math.sin(a+i*tau/4)])
- for(let i=0;i<4;i++){let [u,z]=p[i],[v,w]=p[(i+1)%4];if(z+w<0)continue
- for(let h=-2*r;h<=2*r;h++){let f=1-Math.abs(h)/(2*r)
- line(x+u*f,y+h,x+v*f,y+h,h<0?(u+v<0?'white':ink):(u+v<0?ink:id===2?'#bc652f':'#754cca'))}}
+function displayModel(moment,angle,tilt,size){
+ spellStage.draw(g,spells[id][3],catalog.indexOf(race),moment,angle,tilt,size)
 }
 function draw(t){
+ const dt=Math.max(0,Math.min(80,t-previous));previous=t
+ if(inspect){
+  if(!paused){phase=(phase+dt/period())%1;if(spin&&!drag)yaw+=dt*.00048}
+  $('#time').value=round(phase*1000)
+  g.drawImage(bg,0,0);box(0,0,320,256,'#080c1db0')
+  for(let r of [48,78,100]){
+   let pts=[];cycle(64,b=>pts.push([160+r*Math.cos(b),201+r*.24*Math.sin(b)]))
+   trace(pts,ink+'48',true)
+  }
+  cycle(12,b=>star(160+100*Math.cos(b),201+24*Math.sin(b),1,ink))
+  displayModel(phase,yaw,pitch,zoom)
+  requestAnimationFrame(draw);return
+ }
+ if(device){
+  const age=start?t-start:0
+  if(age<1050)workshop(t)
+  else{
+   g.drawImage(bg,0,0);displayModel((age-1050)/period(),.42,.32,1)
+   if(age>1050+period())reset()
+  }
+  requestAnimationFrame(draw);return
+ }
  if(auto&&t>=auto){auto=t+470;enter(spells[id][0][seq.length],t);if(start)auto=0}
- let duration=[800,400,3000,1200,3000][id],elapsed=start?t-start:0,f=Math.min(1,elapsed/duration),out=Math.max(0,elapsed-duration),a=t*.002
+ let duration=(spells[id][3]==='hands'?3000:spells[id][4]||800),elapsed=start?t-start:0,f=Math.min(1,elapsed/duration),out=Math.max(0,elapsed-duration),a=t*.002
  if(start)$('#info').textContent=out?'Выпуск · '+seq:'Каст · '+Math.floor(f*100)+'%'
  g.drawImage(bg,0,0);g.globalAlpha=Math.max(0,1-out/280)
  let c=t<warning?'#ff796a':ink
- for(let i of [0,4,6]){
- let r=[99,67,36][tier(i)],tone=t<warning?c:color(i)
- let active=[...seq].some(n=>tier(n-1)===tier(i))
- ring(160,128,r,tone);ring(160,128,r+3,tone+(active?'cc':'44'))
- for(let k=0;k<8;k++){let b=k*tau/8+a*(i===4?-.24:.15);star(160+r*Math.sin(b),128-r*Math.cos(b),active?2:1,tone)}
- }
- ring(160,128,116,c+'aa')
- for(let i=0;i<64;i++){let theta=i*tau/64;let at=r=>[160+r*Math.sin(theta),128-r*Math.cos(theta)]
- line(...at(i%4?113:109),...at(115),c);if(i%8===4)star(...at(99),3,c)}
+ seal(t*.001,f,c)
  for(let j=1;j<seq.length;j++)line(...pos(seq[j-1]-1),...pos(seq[j]-1),'white')
  if(seq)line(...pos(seq.at(-1)-1),160,128,'white')
  for(let i=0;i<8;i++){
@@ -110,26 +214,17 @@ function draw(t){
  }
  if(spells[id][0][seq.length]==i+1)ring(x,y,20+round(Math.sin(a*3)),'#ffffffaa')
  if(images[i].naturalWidth)g.drawImage(images[i],x-10,y-10)
- g.fillStyle='white';g.font='9px monospace';let [u,v]=pos(i,123);if(i>=4){u=x+23;v=y-11}g.fillText(i+1,u-2,v+3)
+ let [u,v]=pos(i,122);if(i>=4){u=x+23;v=y-11}
+ box(u-4,v-5,9,11,'#101426')
+ g.fillStyle='white';g.font='9px monospace';g.fillText(i+1,u-2,v+3)
  }
  ring(160,128,119,'white',f)
  g.globalAlpha=1
  if(!start)star(160,128,6,c)
- else if(id===0){for(let i of [0,1]){let b=a+i*Math.PI,r=10+12*f+Math.min(58,out*.13)
- if(i===1&&out>2500){if(out<2900)for(let k=0;k<8;k++)star(160+r*Math.cos(b)+(out-2500)*.1*Math.sin(k),128+r*.4*Math.sin(b)+(out-2500)*.1*Math.cos(k),1,c);continue}
- gem(160+r*Math.cos(b),128+r*.4*Math.sin(b),6+round(f*3),a*2)}}
- else if(id===1){if(!out)gem(160,128,3+round(f*12),a);else{if(out<350){line(66,255,160,128,c);line(67,255,160,128,'white')}star(160,128,5,c);ring(160,128,9,c)}}
- else if(id===2)for(let i=0;i<8;i++){let b=i*tau/8+a*.5;gem(160+33*Math.cos(b),162-52*f+10*Math.sin(b),5,a)}
- else if(id===3){
- let y=out?30+98*Math.min(1,(out/2000)**5):128-98*f
- star(160,128,4,ink);gem(160,y,7,a)
- if(out>2000)ring(160,128,1+(out-2000)/10,color(4))
- }else{
- let pts=[0,1,2].map(i=>[160+(9+60*f)*Math.sin(i*tau/3),128-(9+60*f)*Math.cos(i*tau/3)])
- pts.forEach((p,i)=>{line(...p,...pts[(i+1)%3],color(6));gem(...p,6,a)})
- if(out){ring(160,128,15,color(6));if(out%2000>1000&&out%2000<1250)box(159,0,3,129,'white')}
+ else{
+  displayModel(Math.min(1,out/period()),.42,.32,out?Math.min(1,.26+out/370):.14+.12*f)
+  if(out>=period())reset()
  }
- if(out>[5000,1350,1200,2600,6000][id])reset()
  requestAnimationFrame(draw)
 }
 requestAnimationFrame(draw)

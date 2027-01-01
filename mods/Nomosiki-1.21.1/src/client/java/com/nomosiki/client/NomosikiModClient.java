@@ -159,6 +159,8 @@ public class NomosikiModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.NOMOSIK, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.DEFAULT));
 		EntityRendererRegistry.register(ModEntities.ARCHER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.ARCHER));
 		EntityRendererRegistry.register(ModEntities.KNIGHT, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.KNIGHT));
+		EntityRendererRegistry.register(ModEntities.RIDING_STAG, RidingStagRenderer::new);
+		EntityRendererRegistry.register(ModEntities.STAG_ARCHER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.ARCHER));
 		EntityRendererRegistry.register(ModEntities.NOMAD, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.ARCHER));
 		EntityRendererRegistry.register(ModEntities.SAMURAI, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.DEFAULT));
 		EntityRendererRegistry.register(ModEntities.SAMURAI_ARCHER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.DEFAULT));
@@ -167,6 +169,7 @@ public class NomosikiModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.BRITISH, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.BRITISH));
 		EntityRendererRegistry.register(ModEntities.SPANISH, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.SPANISH));
 		EntityRendererRegistry.register(ModEntities.NINJA, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.NINJA));
+		EntityRendererRegistry.register(ModEntities.MAGE, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.MONK));
 		EntityRendererRegistry.register(ModEntities.MONK, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.MONK));
 		EntityRendererRegistry.register(ModEntities.MONK_ARCHER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.MONK));
 		EntityRendererRegistry.register(ModEntities.MONK_CAVALRY, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.MONK));
@@ -203,6 +206,7 @@ public class NomosikiModClient implements ClientModInitializer {
 		spawnEggs.remove(ModItems.ANCIENT_ENT_SPAWN_EGG);
 		spawnEggs.remove(ModItems.LUNAR_CHIMERA_SPAWN_EGG);
 		spawnEggs.remove(ModItems.GREAT_HUNT_SPAWN_EGG);
+		spawnEggs.remove(ModItems.RIDING_STAG_SPAWN_EGG);
 		spawnEggs.remove(ModItems.FLESH_GOLEM_SPAWN_EGG);
 		ColorProviderRegistry.ITEM.register((stack, tintIndex) -> -1, spawnEggs.toArray(Item[]::new));
 

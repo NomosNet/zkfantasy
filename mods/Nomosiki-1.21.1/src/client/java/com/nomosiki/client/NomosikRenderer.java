@@ -77,6 +77,9 @@ public class NomosikRenderer<T extends NomosikEntity> extends HumanoidMobRendere
 
 	@Override
 	public ResourceLocation getTextureLocation(T entity) {
+		if (entity.getType() == com.nomosiki.registry.ModEntities.STAG_ARCHER) {
+			return com.nomosiki.NomosikiMod.id("textures/entity/stag_archer.png");
+		}
 		ResourceManager resources = Minecraft.getInstance().getResourceManager();
 		ResourceLocation factionSkin = NomosikTextures.resolveFactionUnitSkin(entity, resources);
 		if (factionSkin != null) {

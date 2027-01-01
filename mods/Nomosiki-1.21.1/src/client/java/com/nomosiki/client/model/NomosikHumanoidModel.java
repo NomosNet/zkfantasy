@@ -28,6 +28,28 @@ public class NomosikHumanoidModel<T extends LivingEntity> extends PlayerModel<T>
 		this.prepareArmPoses(entity);
 		super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
+		if (entity instanceof com.nomosiki.entity.MageEntity mage) {
+			float charge = mage.chargeAge(ageInTicks), release = mage.releaseAge(ageInTicks);
+			if (charge < 200 || release < 9) {
+				boolean right = entity.getMainArm() == HumanoidArm.RIGHT;
+				var wand = right ? rightArm : leftArm;
+				var palm = right ? leftArm : rightArm;
+				float sign = right ? 1 : -1;
+				float weight = release < 9 ? Math.min(1, (9-release)/6) : Math.min(1, charge/5);
+				float cast = release < 9 ? Math.min(1, release/2) : 0;
+				float sway = (float)Math.sin(ageInTicks*.55)*.09f;
+				wand.xRot += weight*(-2.45f + cast*.97f + head.xRot + sway - wand.xRot);
+				wand.yRot += weight*(head.yRot + sign*(.36f-cast*.46f) - wand.yRot);
+				wand.zRot = sign*weight*(.27f+sway)*(1-cast);
+				palm.xRot += weight*(-1.32f + head.xRot - sway + cast*.66f - palm.xRot);
+				palm.yRot += weight*(head.yRot + sign*.33f - palm.yRot);
+				palm.zRot = -sign*weight*.16f;
+				rightSleeve.copyFrom(rightArm);
+				leftSleeve.copyFrom(leftArm);
+				return;
+			}
+		}
+
 		if (NomosikImmersiveMelodiesCompat.isHoldingInstrument(entity)) {
 			return;
 		}

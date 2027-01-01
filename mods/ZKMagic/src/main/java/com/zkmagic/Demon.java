@@ -18,30 +18,6 @@ import static java.lang.Math.*;
 
 final class Demon {
 
-    static void bolt(Cast x,LivingEntity t,boolean fire){
-        Vec3[] p={x.c.getEyePosition()};
-        x.run(x.range+2,1,i->{
-            if(!x.valid(t)||x.c.distanceTo(t)>x.range)return false;
-            var dest=x.mid(t);double d=p[0].distanceTo(dest);
-            var next=p[0].lerp(dest,min(1,Settings.value("projectileSpeed")/max(.01,d)));
-            if(!x.clear(p[0],next))return false;
-            x.line(p[0],next);p[0]=next;
-            if(Settings.intensity>0)x.w.sendParticles(Fx.bolts.get(x.id),next.x,next.y,next.z,1,0,0,0,0);
-            if(d>Settings.value("projectileSpeed"))return true;
-            x.hit(t,x.power);
-            if(fire)Combat.mark(x,t);else x.status(t,MobEffects.MOVEMENT_SLOWDOWN,x.duration);
-            return false;
-        },()->{});
-    }
-    static boolean ember(Cast x){
-        bolt(x,x.t,true);
-        var m=Combat.get(x.c,"signature");
-        if(m!=null){
-            Combat.marks.remove(m);
-            for(var e:x.near(x.point,m.x.r))if(e!=x.t&&x.foe(e)&&x.c.hasLineOfSight(e)&&x.c.distanceTo(e)<=x.range){bolt(x,e,true);break;}
-        }
-        return true;
-    }
     static boolean collect(Cast x){
         var m=Combat.brand(x,x.t);if(m==null)return false;
         Combat.marks.remove(m);x.push(x.t,x.start,-x.power);return true;

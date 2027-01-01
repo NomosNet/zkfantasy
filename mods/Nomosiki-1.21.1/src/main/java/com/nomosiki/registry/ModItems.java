@@ -37,6 +37,9 @@ public final class ModItems {
 	public static final Item SAMURAI_ARCHER_CAVALRY_SPAWN_EGG = register(
 		"samurai_archer_cavalry_spawn_egg",
 		new SpawnEggItem(ModEntities.SAMURAI_ARCHER_CAVALRY, 0x6B1A1A, 0x5A5A6E, new Item.Properties()));
+	public static final Item RIDING_STAG_SPAWN_EGG = register(
+		"riding_stag_spawn_egg",
+		new SpawnEggItem(ModEntities.RIDING_STAG, 0xAD6031, 0x527C29, new Item.Properties()));
 	public static final Item NOMAD_SPAWN_EGG = register(
 		"nomad_spawn_egg",
 		new SpawnEggItem(ModEntities.NOMAD, 0x8B7355, 0x3D5A7A, new Item.Properties()));
@@ -49,6 +52,8 @@ public final class ModItems {
 	public static final Item NINJA_SPAWN_EGG = register(
 		"ninja_spawn_egg",
 		new SpawnEggItem(ModEntities.NINJA, 0x1A1A1A, 0x8B1E2D, new Item.Properties()));
+	public static final Item MAGE_SPAWN_EGG = register("mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0x44326E, 0xC19BFF, new Item.Properties()));
 	public static final Item MONK_SPAWN_EGG = register(
 		"monk_spawn_egg",
 		new SpawnEggItem(ModEntities.MONK, 0xF4E8C8, 0x6B3A1F, new Item.Properties()));
@@ -113,9 +118,11 @@ public final class ModItems {
 		SAMURAI_CAVALRY_SPAWN_EGG,
 		SAMURAI_ARCHER_CAVALRY_SPAWN_EGG,
 		NOMAD_SPAWN_EGG,
+		RIDING_STAG_SPAWN_EGG,
 		BRITISH_SPAWN_EGG,
 		SPANISH_SPAWN_EGG,
 		NINJA_SPAWN_EGG,
+		MAGE_SPAWN_EGG,
 		MONK_SPAWN_EGG,
 		MONK_ARCHER_SPAWN_EGG,
 		MONK_CAVALRY_SPAWN_EGG,

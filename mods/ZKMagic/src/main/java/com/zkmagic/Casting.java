@@ -90,6 +90,7 @@ final class Casting {
         if(text.equals("open")){
             if(s.opened>=0)return;
             s.opened=n;s.facing=p.getLookAngle();
+            Visual.send(p,s.race,Visual.Stage.OPEN,null,201,null);
             var menu=new StringBuilder(s.race+";"+s.spark+";"+s.mask);
             for(var a:spells.values())if(a.school()==s.race && (study(p)?s.knows(a.recipe()):s.allowed(p,a))){
                 var b=Settings.values.get(a.id());
@@ -100,6 +101,7 @@ final class Casting {
         }
         if(s.opened<0)return;
         long elapsed=n-s.opened;s.opened=-1;
+        Visual.cancel(p,s.race);
         if(text.isEmpty())return;
         for(var a:spells.values())if(a.school()==s.race && a.recipe().equals(text)&&s.knows(text)){
             if(study(p)){s.book.add(a.id());s.prepare(a.id());s.save(p);hint(p,"learn",Component.translatable("zk."+a.id()));return;}
@@ -118,16 +120,18 @@ final class Casting {
     }
     static boolean valid(Cast x,State s){
         var e=x.c;var t=x.t;var id=x.id;var a=Effects.aims.get(id);
-        if(x.w!=e.level()||!x.valid(e)||!x.valid(t)||!x.allowed(x.point)||school(e)!=x.school||e.distanceTo(t)>x.range||
-            (e!=t&&!e.hasLineOfSight(t))||Combat.has(e,"root")||Combat.has(e,"ancestor")||Ritual.busy(e)||x.point.distanceTo(e.getEyePosition())>x.range+2)return false;
+        if(x.w!=e.level()||!x.valid(e)||!x.valid(t)||school(e)!=x.school||e.distanceTo(t)>x.range||
+            (e!=t&&!e.hasLineOfSight(t))||Combat.has(e,"root")||Combat.has(e,"ancestor")||Ritual.busy(e))return false;
+        // A point sampled when a free shot began may be behind cover by the time the caster turns.
+        if((!x.freeAim||now(e)>=s.release)&&(!x.allowed(x.point)||x.point.distanceTo(e.getEyePosition())>x.range+2))return false;
         if(x.id.equals("breech")&&e instanceof ServerPlayer && s.combat>now(e))return false;
         if(e instanceof ServerPlayer && !s.test && !s.sealed && x.school!=DWARF && !focus(e))return false;
         if(e instanceof ServerPlayer player&&!s.test&&!s.sealed&&s.race!=DWARF&&!s.allowed(player,spells.get(id)))return false;
         if(s.sealed&&!(s.door==null?Gear.sealed(e,id):WorldMagic.ready(x.w,e,s.door,id)))return false;
         if(x.school==DWARF && !Gear.ready(e,id))return false;
-        if(a==ALLY&&!x.friend(t)||a==FOE&&!x.foe(t)||a==ANY&&e==t)return false;
+        if(a==ALLY&&!x.friend(t)||a==FOE&&!x.freeAim&&!x.foe(t)||a==ANY&&e==t)return false;
         if(a==STONE&&(!x.w.hasChunkAt(x.block)||!x.w.getBlockState(x.block).is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)))return false;
-        if((a==POINT||a==STONE||a==RAY&&e==t) && !x.clear(e.getEyePosition(),x.point))return false;
+        if((a==POINT||a==STONE||a==RAY&&e==t&&!x.freeAim) && !x.clear(e.getEyePosition(),x.point))return false;
         if(x.school==DEMON && (e.isInWater()||id.equals("loan")&&s.debt>0))return false;
         if(id.equals("wedge")&&!x.w.canSeeSky(e.blockPosition()))return false;
         if(id.equals("hands")&&(t.getHealth()>=t.getMaxHealth()||school(t)==DEMON||school(t)==UNDEAD))return false;
@@ -144,13 +148,17 @@ final class Casting {
         s.test=test;s.sealed=elapsed==-1;s.door=door;
         if(s.sealed)b=new Balance(0,Settings.number("sealTicks"),b.cooldownTicks(),b.power()*Settings.number("sealPercent")/100,max(1,b.durationTicks()*Settings.number("sealPercent")/100),b.range(),b.radius());
         if(s.spark<b.cost()||e instanceof ServerPlayer player&&!test&&!s.sealed&&s.race!=DWARF&&!s.allowed(player,a))return false;
-        if(t==null)t=aim(e,a,b.range());
+        boolean free=t==null&&Shots.directed(a.id());
+        if(t==null)t=free?e:aim(e,a,b.range());
         if(Effects.aims.get(a.id())==SELF || Effects.aims.get(a.id())==GRAVE)t=e;
         var x=new Cast(e,t,a.id(),b);
+        x.freeAim=free;
         if(!valid(x,s)||a.id().equals("hands")&&reserved(t))return false;
         s.active=x;s.spark-=b.cost();s.save(e);
         boolean high=Effects.high.contains(a.id());
         s.release=n+max(high?40:1,b.castTicks()-max(0,elapsed));
+        Visual.send(e,x.school,Visual.Stage.CHARGE,x,(int)(s.release-n),null);
+        Fx.magePose(e,101);
         x.sound(x.point,high?SoundEvents.RAID_HORN.value():SoundEvents.ENCHANTMENT_TABLE_USE);
         hint(e,a.id());return true;
     }
@@ -160,6 +168,8 @@ final class Casting {
         var s=states.get(e);if(s==null)return;
         s.hit++;
         if(s.active==null&&s.opened<0)return;
+        Visual.cancel(e,s.race);
+        Fx.magePose(e,103);
         s.active=null;s.opened=-1;
         e.level().playSound(null,e.blockPosition(),SoundEvents.FIRE_EXTINGUISH,SoundSource.PLAYERS);
         hint(e,"interrupt");
@@ -185,7 +195,16 @@ final class Casting {
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,8,1,false,false));
             }
             var x=s.active;if(x==null)continue;
+            if(x.freeAim&&n>=s.release){
+                // Take the final direction after charge, never lock the entity under the initial cursor.
+                var hit=Shots.RAYS.contains(x.id)?Shots.rayTarget(x):null;
+                x=new Cast(e,hit==null?e:hit,x.id,x.b);
+                x.freeAim=hit==null;
+                s.active=x;
+            }
             if(!valid(x,s)){
+                Visual.cancel(e,s.race);
+                Fx.magePose(e,103);
                 s.active=null;s.spark=min(Settings.number(s.race+"_cap"),s.spark+x.b.cost());s.save(e);hint(e,"invalid");continue;
             }
             if(n%6==0){
@@ -194,21 +213,35 @@ final class Casting {
                     case "wave"->x.line(x.start,x.start.add(x.dir.scale(x.range)));
                     case "hunter"->{for(var node:Elf.owned(x))x.ring(node.pos(),1);}
                     case "bastion"->x.line(x.point.add(x.side.scale(x.r)),x.point.subtract(x.side.scale(x.r)));
-                    default->x.ring(x.point,x.r);
+                    default->{if(!Shots.directed(x.id))x.ring(x.point,x.r);}
                 }
+                Fx.charge(x,n);
                 if(e instanceof ServerPlayer p){
                     int done=clamp(10-(int)((s.release-n)*10/x.b.castTicks()),0,10);
                     p.displayClientMessage(Component.translatable("zk."+x.id).append(" "+"◆".repeat(done)+"◇".repeat(10-done)),true);
                 }
             }
             if(n<s.release)continue;
-            boolean ok=spells.get(x.id).effect().apply(e,x.t,x.b);
+            var origin=Visual.origin(x);
+            boolean ok;
+            if(x.freeAim&&Shots.RAYS.contains(x.id)&&!x.id.equals("polar")){
+                x.line(e.getEyePosition(),x.point);
+                ok=true;
+            }else ok=spells.get(x.id).effect().apply(e,x.t,x.b);
             s.active=null;
             if(ok){
                 if(s.door!=null)WorldMagic.spend(x.w,s.door);
                 else if(s.race==DWARF||s.sealed)Gear.spend(e,s.sealed);
                 s.cooldown.put(x.id,n+x.b.cooldownTicks());Fx.release(x);
-            }else{s.spark=min(Settings.number(s.race+"_cap"),s.spark+x.b.cost());hint(e,"invalid");}
+                int life=switch(x.id){
+                    case "falling" -> 48;
+                    case "orbit" -> x.duration;
+                    case "rhythm","wedge" -> 60;
+                    default -> clamp(x.duration,20,120);
+                };
+                if(Shots.BOLTS.contains(x.id))Visual.cancel(e,x.school);
+                else Visual.send(e,x.school,Visual.Stage.RELEASE,x,Shots.RAYS.contains(x.id)?12:life,origin);
+            }else{Fx.magePose(e,103);Visual.cancel(e,s.race);s.spark=min(Settings.number(s.race+"_cap"),s.spark+x.b.cost());hint(e,"invalid");}
             s.save(e);
         }
     }

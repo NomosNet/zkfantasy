@@ -53,7 +53,7 @@ def convert(name, path):
     bb.write_json(ASSETS / f"animations/{name}.animation.json",
                   {"format_version": "1.8.0", "animations": animations})
     bb.write_texture(ASSETS / f"textures/entity/{name}.png", model["textures"][0])
-    if name != "great_hunt":
+    if name not in ("great_hunt", "riding_stag"):
         emissive_atlas(name, model)
     print(name, len(bones), len(animations))
 
@@ -61,6 +61,7 @@ def convert(name, path):
 if __name__ == "__main__":
     convert("ancient_ent", SOURCE / "Ancient_Ent/Ancient_Ent_Clean.bbmodel")
     convert("lunar_chimera", SOURCE / "lunar-chimera/Lunar_Chimera.bbmodel")
+    convert("riding_stag", SOURCE / "riding-stag/Cavalry/Riding_Stag_Cavalry.bbmodel")
     convert("great_hunt", SOURCE / "great-hunt/Great_Hunt.bbmodel")
     shutil.copyfile(SOURCE / "great-hunt/great_hunt_emissive.png",
                     ASSETS / "textures/entity/great_hunt_e.png")

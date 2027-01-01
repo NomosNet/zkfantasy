@@ -12,6 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.core.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
 import java.nio.charset.StandardCharsets;
@@ -184,6 +186,47 @@ public final class SquadTestSpawn {
 		boolean sync,
 		boolean samuraiGear
 	) {
+		return spawnSquad(player, type, count, rawName, offsetX, offsetZ, color, sync, samuraiGear, false, null);
+	}
+
+	// Reserve a clear 5x5 formation before creating the squad or any of its mounts.
+	private static Vec3[] stagPositions(ServerPlayer player) {
+		ServerLevel level = player.serverLevel();
+		Vec3 forward = Vec3.directionFromRotation(0, player.getYRot());
+		Vec3[] positions = new Vec3[25];
+		for (int i = 0; i < positions.length; i++) {
+			double depth = 4 + (i / 5) * 2.5;
+			double width = (i % 5 - 2) * 2.5;
+			double x = player.getX() + forward.x * depth - forward.z * width;
+			double z = player.getZ() + forward.z * depth + forward.x * width;
+			for (int step = 0; step <= 8; step++) {
+				int y = player.getBlockY() + (step % 2 == 0 ? -step / 2 : (step + 1) / 2);
+				BlockPos floor = BlockPos.containing(x, y - 1, z);
+				if (!level.getBlockState(floor).isFaceSturdy(level, floor, net.minecraft.core.Direction.UP)) continue;
+				double radius = ModEntities.RIDING_STAG.getWidth() / 2.0;
+				double height = com.nomosiki.entity.RidingStagEntity.SEAT_HEIGHT + ModEntities.STAG_ARCHER.getHeight();
+				AABB space = new AABB(x - radius, y, z - radius, x + radius, y + height, z + radius);
+				if (!level.getWorldBorder().isWithinBounds(space) || !level.noCollision(space)
+						|| level.containsAnyLiquid(space)) continue;
+				positions[i] = new Vec3(x, y, z);
+				break;
+			}
+			if (positions[i] == null) return null;
+		}
+		return positions;
+	}
+
+	public static int spawnStagCavalry(ServerPlayer player) {
+		return spawnSquad(player, SquadType.NOMAD, 25, null, 0, 0, null, true, false, true, null);
+	}
+
+	public static int spawnMages(ServerPlayer player,String school,int count) {
+        return spawnSquad(player,SquadType.MONK,count,null,0,0,null,true,false,false,school);
+    }
+
+    private static int spawnSquad(ServerPlayer player, SquadType type, int count, @Nullable String rawName,
+			double offsetX, double offsetZ, @Nullable FactionColor color, boolean sync,
+			boolean samuraiGear, boolean stagCavalry, @Nullable String school) {
 		if (!type.isPlayable()) {
 			return -1;
 		}
@@ -191,6 +234,8 @@ public final class SquadTestSpawn {
 		ServerLevel level = player.serverLevel();
 		SquadManager mgr = SquadService.get(player.server);
 
+		Vec3[] positions = stagCavalry ? stagPositions(player) : null;
+		if (stagCavalry && positions == null) return -2;
 		String squadName = rawName == null ? "" : rawName.trim();
 		Optional<String> createErr = mgr.createNamedSquad(player, squadName, (byte) 0, type);
 		if (createErr.isPresent()) {
@@ -201,7 +246,7 @@ public final class SquadTestSpawn {
 			return -1;
 		}
 
-		EntityType<? extends NomosikEntity> entityType = entityTypeFor(type);
+		EntityType<? extends NomosikEntity> entityType = school != null ? ModEntities.MAGE : stagCavalry ? ModEntities.STAG_ARCHER : entityTypeFor(type);
 		int spawned = 0;
 		double baseX = player.getX() + offsetX;
 		double baseZ = player.getZ() + offsetZ;
@@ -210,13 +255,20 @@ public final class SquadTestSpawn {
 			double ring = 2.0 + (i / 8) * 1.5;
 			double x = baseX + Math.cos(angle) * ring;
 			double z = baseZ + Math.sin(angle) * ring;
+			Vec3 spawn = positions == null ? new Vec3(x, player.getY(), z) : positions[i];
 			NomosikEntity entity = entityType.create(level);
 			if (entity == null) {
 				continue;
 			}
-			entity.moveTo(x, player.getY(), z, player.getYRot(), 0.0f);
+			if (entity instanceof com.nomosiki.entity.MageEntity mage) mage.setSchool(school);
+			entity.moveTo(spawn.x, spawn.y, spawn.z, player.getYRot(), 0.0f);
 			entity.finalizeSpawn(level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.COMMAND, null);
-			level.addFreshEntity(entity);
+			if ((stagCavalry && !(entity.getVehicle() instanceof com.nomosiki.entity.RidingStagEntity))
+					|| !level.addFreshEntity(entity)) {
+				com.nomosiki.entity.NomosikiHorseMount.discardMountOf(entity);
+				entity.discard();
+				continue;
+			}
 			entity.setOwnerUUID(player.getUUID());
 			entity.setShouldFollowOwner(false);
 			if (samuraiGear) {
@@ -227,6 +279,7 @@ public final class SquadTestSpawn {
 			}
 			String addErr = mgr.tryAddOrTransferMember(player, squadId, entity);
 			if (!addErr.isEmpty()) {
+				com.nomosiki.entity.NomosikiHorseMount.discardMountOf(entity);
 				entity.discard();
 				break;
 			}

@@ -9,6 +9,7 @@ import org.lwjgl.glfw.GLFW;
 public final class ClientMagic implements ClientModInitializer {
     private boolean held;
     public void onInitializeClient() {
+        ClientVisuals.init();
         Fx.bolts.values().forEach(type->net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance()
             .register(type,sprites->(options,level,x,y,z,dx,dy,dz)->new ClientBolt(level,x,y,z,sprites)));
         ClientPlayNetworking.registerGlobalReceiver(Shape.ID,(shape,ctx)->{
@@ -30,8 +31,10 @@ public final class ClientMagic implements ClientModInitializer {
             else ClientPlayNetworking.send(new Wire(""));
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            ClientVisuals.tick(mc.level);
             if(Boolean.getBoolean("zkmagic.smoke")&&net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment()
                 &&mc.screen!=null&&mc.getOverlay()==null){
+                ClientVisuals.smoke(mc);
                 System.out.println("ZKMagic client loaded "+mc.screen.getClass().getName());
                 mc.stop();return;
             }

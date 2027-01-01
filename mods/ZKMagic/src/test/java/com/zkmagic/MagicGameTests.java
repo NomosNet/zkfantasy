@@ -19,6 +19,95 @@ import static java.lang.Math.*;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.*;
 public class MagicGameTests implements FabricGameTest {
+    @GameTest(template=EMPTY_STRUCTURE)
+    public void releaseDirection(GameTestHelper h){
+        var caster=player(h,ORC,"FreeAim");
+        caster.setYRot(90);caster.setXRot(0);
+        var target=h.spawn(EntityType.COW,2,2,6);target.setNoAi(true);target.setNoGravity(true);
+        h.assertTrue(Casting.start(caster,spells.get("crack"),null,0,false),"player cast without a target");
+        h.runAfterDelay(4,()->{
+            var delta=target.getBoundingBox().getCenter().subtract(caster.getEyePosition());
+            caster.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));
+            caster.setXRot((float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance())));
+        });
+        h.runAfterDelay(13,()->{h.assertTrue(target.getHealth()<target.getMaxHealth(),"final aim");h.succeed();});
+    }
+    @GameTest(template=EMPTY_STRUCTURE)
+    public void squadCommand(GameTestHelper h){
+        if(!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("nomosiki")){
+            h.assertTrue(!(rules instanceof Nomos),"optional integration");h.succeed();return;
+        }
+        var owner=player(h,HUMAN,"Commander");
+        try{
+            int n=h.getLevel().getServer().getCommands().getDispatcher().execute("nomosik squad mages demon 2",
+                owner.createCommandSourceStack().withPermission(2));
+            h.assertTrue(n==2,"spawned two mages");
+        }catch(com.mojang.brigadier.exceptions.CommandSyntaxException ex){throw new AssertionError(ex);}
+        var members=Squad.mages.stream().filter(e->school(e)==DEMON&&Cast.ally(e,owner)).toList();
+        h.assertTrue(members.size()==2,"owner and school");
+        members.forEach(Entity::discard);
+        h.succeed();
+    }
+    private static LivingEntity shooter(GameTestHelper h,School school){
+        var mage=h.spawn(EntityType.PIG,1,2,1);
+        mage.setNoAi(true);mage.setNoGravity(true);
+        mage.addTag("zkmagic."+school);mage.setYRot(0);mage.setXRot(0);
+        return mage;
+    }
+    @GameTest(template=EMPTY_STRUCTURE)
+    public void freeShot(GameTestHelper h){
+        var mage=shooter(h,DEMON);
+        h.assertTrue(Casting.start(mage,spells.get("ember"),null,0,true),"cast into empty air");
+        var victim=h.spawn(EntityType.COW,4,2,6);victim.setNoAi(true);victim.setNoGravity(true);
+        h.runAfterDelay(10,()->victim.setPos(mage.position().add(0,0,5)));
+        h.runAfterDelay(18,()->{
+            h.assertTrue(Combat.has(victim,"ember"),"moving enemy entered the shot");
+            h.succeed();
+        });
+    }
+    @GameTest(template=EMPTY_STRUCTURE)
+    public void shotStopsAtWall(GameTestHelper h){
+        var mage=shooter(h,UNDEAD);
+        var victim=h.spawn(EntityType.COW,1,2,5);victim.setNoAi(true);victim.setNoGravity(true);
+        h.setBlock(1,2,3,Blocks.STONE);
+        h.assertTrue(Casting.start(mage,spells.get("chill"),null,0,true),"wall does not prevent launch");
+        h.runAfterDelay(18,()->{
+            h.assertTrue(victim.getHealth()==victim.getMaxHealth()&&!victim.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),"wall");
+            h.assertTrue(Casting.state(mage).cooldown.containsKey("chill"),"miss pays cooldown");h.succeed();
+        });
+    }
+    @GameTest(template=EMPTY_STRUCTURE)
+    public void boltDoesNotTurn(GameTestHelper h){
+        var mage=shooter(h,ATLANTEAN);
+        var victim=h.spawn(EntityType.COW,1,2,6);victim.setNoAi(true);victim.setNoGravity(true);
+        h.assertTrue(Casting.start(mage,spells.get("harpoon"),null,0,true),"free harpoon");
+        h.runAfterDelay(10,()->victim.setPos(mage.position().add(3,0,5)));
+        h.runAfterDelay(18,()->{h.assertTrue(victim.getHealth()==victim.getMaxHealth(),"dodged");h.succeed();});
+    }
+    @GameTest(template=EMPTY_STRUCTURE)
+    public void lightningMiss(GameTestHelper h){
+        var mage=shooter(h,ORC);
+        h.assertTrue(Casting.start(mage,spells.get("crack"),null,0,true),"free ray");
+        h.runAfterDelay(13,()->{
+            h.assertTrue(mage.getHealth()==mage.getMaxHealth()&&Casting.state(mage).cooldown.containsKey("crack"),"no self hit");
+            h.succeed();
+        });
+    }
+    @GameTest(template=EMPTY_STRUCTURE,timeoutTicks=90)
+    public void mageCombat(GameTestHelper h){
+        var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("nomosiki","mage"));
+        boolean installed=net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("nomosiki");
+        h.assertTrue(!installed||type.isPresent(),"missing Nomosiki mage");
+        var mage=(Mob)h.spawn(type.orElse(EntityType.COW),1,2,1);
+        if(!installed){mage.addTag("zk.mage");mage.addTag("zkmagic.ELF");Squad.mages.add(mage);}
+        h.assertTrue(Squad.mages.contains(mage)&&school(mage)==ELF,"mage registered");
+        var victim=h.spawn(EntityType.ZOMBIE,1,2,6);victim.setNoAi(true);victim.setNoGravity(true);
+        victim.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
+        mage.setNoGravity(true);mage.setTarget(victim);
+        h.succeedWhen(()->h.assertTrue(Casting.state(mage).cooldown.containsKey("polar")
+            &&victim.getHealth()<victim.getMaxHealth(),"mage cast at a hostile target"));
+    }
     @GameTest(template=EMPTY_STRUCTURE,timeoutTicks=120)
     public void castAndCooldown(GameTestHelper h){
         var mage=h.spawn(EntityType.COW,1,2,1);var enemy=h.spawn(EntityType.PIG,3,2,1);

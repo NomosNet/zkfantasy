@@ -60,7 +60,9 @@ final class Prop {
                 var v=arrow.getDeltaMovement();var d=arrow.position().subtract(p);
                 if(v.dot(dir)>=0||d.dot(dir)<0||abs(d.dot(x.side))>x.r&&!orbit||abs(d.y-1)>1.5)continue;
                 arrow.discard();Fx.burst(x.w,x.school,arrow.position());
-                if(--left[0]<=0){if(drive!=null)drive.remove();return false;}
+                left[0]--;
+                if(orbit)Visual.send(x.c,x.school,Visual.Stage.ORBIT_LEFT,x,left[0],null);
+                if(left[0]<=0){if(drive!=null)drive.remove();return false;}
             }
             return true;
         });
