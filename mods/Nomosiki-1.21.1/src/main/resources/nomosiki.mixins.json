@@ -7,8 +7,12 @@
 		"AbstractHorseMixin",
 		"MobGoalSelectorAccessor",
 		"NomosikInstrumentInteractMixin",
+		"NomosikiHoglinMountMixin",
 		"NomosikiMountControlMixin",
+		"NomosikiMountNeutralMixin",
+		"NomosikiMountNeutralAttackMixin",
 		"NomosikiMountPeacefulMixin",
+		"NomosikiMountSeatMixin",
 		"PlayerDisplayNameMixin",
 		"ServerPlayerTabNameMixin"
 	],

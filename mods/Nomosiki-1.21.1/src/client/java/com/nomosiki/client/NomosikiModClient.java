@@ -179,6 +179,13 @@ public class NomosikiModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.SAMURAI_MUSKETEER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.DEFAULT));
 		EntityRendererRegistry.register(ModEntities.BRITISH_MUSKETEER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.BRITISH));
 		EntityRendererRegistry.register(ModEntities.CAPTAIN, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.DEFAULT));
+		EntityRendererRegistry.register(ModEntities.ORC_NOMOSIK, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.DEFAULT));
+		EntityRendererRegistry.register(ModEntities.GOBLIN, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.GOBLIN));
+		EntityRendererRegistry.register(ModEntities.GOBLIN_ARCHER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.ARCHER));
+		EntityRendererRegistry.register(ModEntities.HOGLIN_RIDER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.KNIGHT));
+		EntityRendererRegistry.register(ModEntities.GOBLIN_SPIDER_RIDER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.NOMAD));
+		EntityRendererRegistry.register(ModEntities.SPORE_RIDER, ctx -> new NomosikRenderer<>(ctx, NomosikTextures.Profile.SPORE));
+		EntityRendererRegistry.register(ModEntities.BLAST_FUNGUS, BlastFungusRenderer::new);
 		EntityRendererRegistry.register(ModEntities.MERMAID, MermaidRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ABYSS_MERMAID, MermaidRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SOUL_HARVESTER, SoulHarvesterRenderer::new);

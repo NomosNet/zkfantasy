@@ -230,7 +230,18 @@ public class NomosikEntity extends PathfinderMob implements ExtendedScreenHandle
 	}
 
 	public boolean isCavalryMounted() {
-		return this.getVehicle() instanceof net.minecraft.world.entity.animal.horse.AbstractHorse;
+		return NomosikiHorseMount.isNomosikiMountEntity(this.getVehicle())
+			|| this.getVehicle() instanceof net.minecraft.world.entity.animal.horse.AbstractHorse;
+	}
+
+	/** Default race for this unit type. Orc roster units override to {@link NomosikRace#ORC}. */
+	public NomosikRace defaultRace() {
+		return NomosikRace.HUMAN;
+	}
+
+	/** Goblins use the slim Alex model and a 0.4×1.2 hitbox. */
+	public boolean isGoblin() {
+		return false;
 	}
 
 	/** Sitting on a cushion or, for an artillerist, crewing a gun. Horse riders still move their mount. */

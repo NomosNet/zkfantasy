@@ -31,7 +31,10 @@ public final class NomosikTextures {
 		BRITISH("british"),
 		SPANISH("spanish"),
 		NINJA("ninja"),
-		MONK("monk");
+		MONK("monk"),
+		SPORE("spore"),
+		GOBLIN("goblin"),
+		MAGE("mage");
 
 		private final String dir;
 
@@ -70,6 +73,7 @@ public final class NomosikTextures {
 				entity, FactionColor::monkTexture, FactionClientState::getMonkTextureForPlayer));
 			case CAPTAIN -> presentOrNull(resources, resolveFactionColor(
 				entity, FactionColor::captainTexture, FactionClientState::getCaptainTextureForPlayer));
+			case ORC -> null;
 		};
 	}
 
@@ -91,6 +95,7 @@ public final class NomosikTextures {
 				entity, FactionColor::monkTexture, FactionClientState::getMonkTextureForPlayer);
 			case CAPTAIN -> resolveFactionColor(
 				entity, FactionColor::captainTexture, FactionClientState::getCaptainTextureForPlayer);
+			case ORC -> null;
 		};
 	}
 
@@ -120,6 +125,9 @@ public final class NomosikTextures {
 	}
 
 	public static ResourceLocation skin(NomosikRace race, Profile profile) {
+		if (race == NomosikRace.ORC) {
+			return NomosikiMod.id(PREFIX + "orc/" + profile.dir() + "/orc.png");
+		}
 		String racePath = race.name().toLowerCase(Locale.ROOT);
 		return NomosikiMod.id(PREFIX + profile.dir() + "/" + racePath + ".png");
 	}
@@ -134,6 +142,7 @@ public final class NomosikTextures {
 			case NINJA -> FactionColor.RED.ninjaTexture();
 			case MONK -> FactionColor.RED.monkTexture();
 			case CAPTAIN -> FactionColor.RED.captainTexture();
+			case ORC -> null;
 		};
 	}
 
@@ -142,6 +151,9 @@ public final class NomosikTextures {
 	 * else {@code <profile>/human.png}.
 	 */
 	public static ResourceLocation resolveSkin(ResourceManager resources, NomosikEntity entity, Profile profile) {
+		if (entity.getNomosikRace() == NomosikRace.ORC || entity.getUnitCulture() == NomosikCulture.ORC) {
+			return skin(NomosikRace.ORC, profile);
+		}
 		ResourceLocation cultureDefault = cultureDefaultTexture(entity.getUnitCulture());
 		if (cultureDefault != null && resources.getResource(cultureDefault).isPresent()) {
 			return cultureDefault;

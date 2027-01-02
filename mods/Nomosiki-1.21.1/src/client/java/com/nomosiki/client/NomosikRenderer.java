@@ -58,7 +58,15 @@ public class NomosikRenderer<T extends NomosikEntity> extends HumanoidMobRendere
 	}
 
 	static boolean usesSlimArms(NomosikEntity entity) {
-		return false;
+		return entity.isGoblin();
+	}
+
+	@Override
+	protected void scale(T entity, PoseStack poseStack, float partialTick) {
+		if (entity.isGoblin()) {
+			poseStack.scale(2.0F / 3.0F, 2.0F / 3.0F, 2.0F / 3.0F);
+		}
+		super.scale(entity, poseStack, partialTick);
 	}
 
 	@Override
@@ -78,10 +86,17 @@ public class NomosikRenderer<T extends NomosikEntity> extends HumanoidMobRendere
 	@Override
 	public ResourceLocation getTextureLocation(T entity) {
 		if (entity instanceof com.nomosiki.entity.MageEntity mage) {
+			if (mage.isOrcMage()) {
+				return NomosikTextures.skin(com.nomosiki.entity.NomosikRace.ORC, NomosikTextures.Profile.MAGE);
+			}
 			return com.nomosiki.NomosikiMod.id("textures/entity/"+mage.school()+"_mage.png");
 		}
 		if (entity.getType() == com.nomosiki.registry.ModEntities.STAG_ARCHER) {
 			return com.nomosiki.NomosikiMod.id("textures/entity/stag_archer.png");
+		}
+		if (entity.getNomosikRace() == com.nomosiki.entity.NomosikRace.ORC
+			|| entity.getUnitCulture() == com.nomosiki.entity.NomosikCulture.ORC) {
+			return NomosikTextures.skin(com.nomosiki.entity.NomosikRace.ORC, this.textureProfile);
 		}
 		ResourceManager resources = Minecraft.getInstance().getResourceManager();
 		ResourceLocation factionSkin = NomosikTextures.resolveFactionUnitSkin(entity, resources);

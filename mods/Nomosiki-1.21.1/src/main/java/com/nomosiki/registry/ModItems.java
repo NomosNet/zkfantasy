@@ -73,6 +73,18 @@ public final class ModItems {
 		new SpawnEggItem(ModEntities.CYCLOPS, 0x407477, 0xFFB520, new Item.Properties()));
 	public static final Item GOBLIN_SPIDER_SPAWN_EGG = register("goblin_spider_spawn_egg",
 		new SpawnEggItem(ModEntities.GOBLIN_SPIDER, 0x352C46, 0xD87236, new Item.Properties()));
+	public static final Item ORC_NOMOSIK_SPAWN_EGG = register("orc_nomosik_spawn_egg",
+		new SpawnEggItem(ModEntities.ORC_NOMOSIK, NomosikRace.ORC.spawnEggShellRgb(), NomosikRace.ORC.spawnEggSpotRgb(), new Item.Properties()));
+	public static final Item GOBLIN_SPAWN_EGG = register("goblin_spawn_egg",
+		new SpawnEggItem(ModEntities.GOBLIN, 0x3F8A2E, 0xC4A35A, new Item.Properties()));
+	public static final Item GOBLIN_ARCHER_SPAWN_EGG = register("goblin_archer_spawn_egg",
+		new SpawnEggItem(ModEntities.GOBLIN_ARCHER, 0x4A7A32, 0x2B2B2B, new Item.Properties()));
+	public static final Item HOGLIN_RIDER_SPAWN_EGG = register("hoglin_rider_spawn_egg",
+		new SpawnEggItem(ModEntities.HOGLIN_RIDER, 0x6B3A2A, 0xC4A35A, new Item.Properties()));
+	public static final Item GOBLIN_SPIDER_RIDER_SPAWN_EGG = register("goblin_spider_rider_spawn_egg",
+		new SpawnEggItem(ModEntities.GOBLIN_SPIDER_RIDER, 0x3D4A28, 0x8B1E2D, new Item.Properties()));
+	public static final Item SPORE_RIDER_SPAWN_EGG = register("spore_rider_spawn_egg",
+		new SpawnEggItem(ModEntities.SPORE_RIDER, 0x8B2E2E, 0xE8D8A0, new Item.Properties()));
 	public static final Item MAGE_SPAWN_EGG = register("mage_spawn_egg",
 		new SpawnEggItem(ModEntities.MAGE, 0x44326E, 0xC19BFF, new Item.Properties()));
 	public static final Item MONK_SPAWN_EGG = register(
@@ -154,6 +166,12 @@ public final class ModItems {
 		ORC_MAGE_SPAWN_EGG,
 		CYCLOPS_SPAWN_EGG,
 		GOBLIN_SPIDER_SPAWN_EGG,
+		ORC_NOMOSIK_SPAWN_EGG,
+		GOBLIN_SPAWN_EGG,
+		GOBLIN_ARCHER_SPAWN_EGG,
+		HOGLIN_RIDER_SPAWN_EGG,
+		GOBLIN_SPIDER_RIDER_SPAWN_EGG,
+		SPORE_RIDER_SPAWN_EGG,
 		MONK_SPAWN_EGG,
 		MONK_ARCHER_SPAWN_EGG,
 		MONK_CAVALRY_SPAWN_EGG,

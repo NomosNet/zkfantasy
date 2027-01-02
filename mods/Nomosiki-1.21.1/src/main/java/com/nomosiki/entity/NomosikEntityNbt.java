@@ -142,7 +142,7 @@ final class NomosikEntityNbt {
 			NomosikRace loaded = NomosikRace.normalizeForPlay(NomosikRace.fromId(tag.getByte(NomosikEntity.NBT_RACE)));
 			entity.getEntityData().set(NomosikEntity.DATA_NOMOSIK_RACE, loaded.id());
 		} else {
-			entity.getEntityData().set(NomosikEntity.DATA_NOMOSIK_RACE, NomosikRace.HUMAN.id());
+			entity.getEntityData().set(NomosikEntity.DATA_NOMOSIK_RACE, entity.defaultRace().id());
 		}
 		if (tag.contains(NomosikEntity.NBT_HUMAN_SKIN, Tag.TAG_INT)) {
 			entity.getEntityData().set(NomosikEntity.DATA_HUMAN_SKIN_VARIANT, Math.floorMod(tag.getInt(NomosikEntity.NBT_HUMAN_SKIN), NomosikEntity.HUMAN_SKIN_VARIANT_COUNT));

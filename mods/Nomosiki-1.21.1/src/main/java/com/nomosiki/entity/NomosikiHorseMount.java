@@ -1,6 +1,7 @@
 package com.nomosiki.entity;
 
 import com.nomosiki.config.NomosikiServerConfig;
+import com.nomosiki.registry.ModEntities;
 import com.nomosiki.squad.SquadType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -10,7 +11,9 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.monster.hoglin.Hoglin;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
@@ -22,7 +25,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Spawns a tamed horse for cavalry / nomads.
+ * Spawns a tamed horse for cavalry / nomads, and hoglin / spider / blast fungus for orc riders.
  * <p>
  * Mob passengers steer via AI {@code MoveControl}, not player {@code travelRidden}.
  * That path is slower than a player gallop at the same attribute, so defaults are calibrated
@@ -43,8 +46,7 @@ public final class NomosikiHorseMount {
 		if (!needsExternalMount(rider)) {
 			return;
 		}
-		Mob mount = rider.getType() == com.nomosiki.registry.ModEntities.STAG_ARCHER
-			? com.nomosiki.registry.ModEntities.RIDING_STAG.create(level) : createMount(level);
+		Mob mount = createMountFor(rider, level);
 		if (mount == null) {
 			return;
 		}
@@ -54,24 +56,27 @@ public final class NomosikiHorseMount {
 	}
 
 	/**
-	 * Keeps a living tagged horse usable and ejects the rider in water or when the mount dies.
-	 * Cushions and other vehicles are left alone. Never spawns a replacement horse.
+	 * Keeps a living tagged mount usable and ejects the rider in water or when the mount dies.
+	 * Cushions and other vehicles are left alone. Never spawns a replacement mount.
 	 */
 	public static void ensureMountMatchesRole(NomosikEntity rider, ServerLevel level) {
 		if (!rider.isAlive() || rider.isRemoved()) {
 			return;
 		}
 		Entity vehicle = rider.getVehicle();
-		if (!(vehicle instanceof AbstractHorse)) {
+		if (vehicle == null || (!isNomosikiMountEntity(vehicle) && !(vehicle instanceof AbstractHorse))) {
 			return;
 		}
 		if (shouldDismountVehicle(vehicle)) {
 			dismountKeepMount(rider);
 			return;
 		}
-		if ((vehicle.getType() == EntityType.HORSE || vehicle instanceof RidingStagEntity) && isNomosikiMountEntity(vehicle)) {
-			if (vehicle instanceof Mob mob && mob.getTarget() != null) {
+		if (vehicle instanceof Mob mob) {
+			if (mob.getTarget() != null) {
 				mob.setTarget(null);
+			}
+			if (mob instanceof Hoglin hoglin) {
+				hoglin.setImmuneToZombification(true);
 			}
 		}
 	}
@@ -109,7 +114,7 @@ public final class NomosikiHorseMount {
 		double radiusSqr, Set<Integer> claimedHorseIds) {
 		AABB box = rider.getBoundingBox().inflate(radius);
 		List<AbstractHorse> horses = level.getEntitiesOfClass(AbstractHorse.class, box,
-			horse -> (horse instanceof RidingStagEntity) == (rider.getType() == com.nomosiki.registry.ModEntities.STAG_ARCHER)
+			horse -> (horse instanceof RidingStagEntity) == (rider.getType() == ModEntities.STAG_ARCHER)
 				&& isFreeMountCandidate(horse) && !claimedHorseIds.contains(horse.getId()));
 		AbstractHorse nearest = null;
 		double nearestDist = radiusSqr;
@@ -143,7 +148,14 @@ public final class NomosikiHorseMount {
 		mount.setNoAi(false);
 		mount.setPersistenceRequired();
 		mount.addTag(MOUNT_TAG);
+		mount.setTarget(null);
 		applyCavalryMountAttributes(mount);
+		if (mount instanceof Animal animal) {
+			animal.setAge(0);
+		}
+		if (mount instanceof Hoglin hoglin) {
+			hoglin.setImmuneToZombification(true);
+		}
 		if (mount instanceof AbstractHorse horse) {
 			horse.setTamed(true);
 			if (!horse.isSaddled() && horse instanceof Saddleable saddleable && saddleable.isSaddleable()) {
@@ -152,18 +164,30 @@ public final class NomosikiHorseMount {
 		}
 	}
 
-	private static boolean needsExternalMount(NomosikEntity rider) {
+	public static boolean needsExternalMount(NomosikEntity rider) {
 		SquadType branch = rider.getSquadBranchType();
 		return branch == SquadType.KNIGHT
 			|| branch == SquadType.SAMURAI_CAVALRY
 			|| branch == SquadType.SAMURAI_ARCHER_CAVALRY
 			|| branch == SquadType.NOMAD
-			|| branch == SquadType.MONK_CAVALRY;
+			|| branch == SquadType.MONK_CAVALRY
+			|| branch == SquadType.HOGLIN_RIDER
+			|| branch == SquadType.GOBLIN_SPIDER_RIDER
+			|| branch == SquadType.SPORE_RIDER;
 	}
 
 	@Nullable
-	private static Mob createMount(ServerLevel level) {
-		Entity created = EntityType.HORSE.create(level);
+	private static Mob createMountFor(NomosikEntity rider, ServerLevel level) {
+		if (rider.getType() == ModEntities.STAG_ARCHER) {
+			return ModEntities.RIDING_STAG.create(level);
+		}
+		EntityType<?> type = switch (rider.getSquadBranchType()) {
+			case HOGLIN_RIDER -> EntityType.HOGLIN;
+			case GOBLIN_SPIDER_RIDER -> EntityType.SPIDER;
+			case SPORE_RIDER -> ModEntities.BLAST_FUNGUS;
+			default -> EntityType.HORSE;
+		};
+		Entity created = type.create(level);
 		return created instanceof Mob mob ? mob : null;
 	}
 

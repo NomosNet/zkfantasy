@@ -28,7 +28,8 @@ public final class SquadCommands {
 		"infantry", "archer", "cavalry",
 		"samurai", "samurai_archer", "samurai_cavalry", "samurai_archer_cavalry", "nomad",
 		"british", "spanish", "ninja", "monk", "monk_archer", "monk_cavalry",
-		"ashigaru_musketeer", "samurai_musketeer", "british_musketeer", "captain"
+		"ashigaru_musketeer", "samurai_musketeer", "british_musketeer", "captain",
+		"orc_infantry", "goblin_infantry", "goblin_archer", "hoglin_rider", "goblin_spider_rider", "spore_rider"
 	);
 	private static final List<String> GEAR_TYPE_SUGGESTIONS = List.of(
 		"samurai", "samurai_archer", "samurai_cavalry", "samurai_archer_cavalry", "samurai_musketeer"
@@ -685,6 +686,12 @@ public final class SquadCommands {
 			case "archers", "archer" -> SquadType.ARCHER;
 			case "cavalry", "cav", "knight" -> SquadType.KNIGHT;
 			case "nomad" -> SquadType.NOMAD;
+			case "orc_infantry", "rubaka", "orc" -> SquadType.ORC_INFANTRY;
+			case "goblin_infantry", "goblin" -> SquadType.GOBLIN_INFANTRY;
+			case "goblin_archer" -> SquadType.GOBLIN_ARCHER;
+			case "hoglin_rider", "hoglin" -> SquadType.HOGLIN_RIDER;
+			case "goblin_spider_rider", "spider_rider" -> SquadType.GOBLIN_SPIDER_RIDER;
+			case "spore_rider", "spore" -> SquadType.SPORE_RIDER;
 			default -> null;
 		};
 	}

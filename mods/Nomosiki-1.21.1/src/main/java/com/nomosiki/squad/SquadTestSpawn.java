@@ -373,6 +373,12 @@ public final class SquadTestSpawn {
 			case SAMURAI_MUSKETEER -> ModEntities.SAMURAI_MUSKETEER;
 			case BRITISH_MUSKETEER -> ModEntities.BRITISH_MUSKETEER;
 			case CAPTAIN -> ModEntities.CAPTAIN;
+			case ORC_INFANTRY -> ModEntities.ORC_NOMOSIK;
+			case GOBLIN_INFANTRY -> ModEntities.GOBLIN;
+			case GOBLIN_ARCHER -> ModEntities.GOBLIN_ARCHER;
+			case HOGLIN_RIDER -> ModEntities.HOGLIN_RIDER;
+			case GOBLIN_SPIDER_RIDER -> ModEntities.GOBLIN_SPIDER_RIDER;
+			case SPORE_RIDER -> ModEntities.SPORE_RIDER;
 		};
 	}
 }

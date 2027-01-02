@@ -10,5 +10,6 @@ public enum NomosikCulture {
 	SPANISH,
 	NINJA,
 	MONK,
-	CAPTAIN
+	CAPTAIN,
+	ORC
 }

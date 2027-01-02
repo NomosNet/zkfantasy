@@ -3,6 +3,7 @@ package com.nomosiki.registry;
 import com.nomosiki.NomosikiMod;
 import com.nomosiki.entity.AbyssMermaidEntity;
 import com.nomosiki.entity.ArcherEntity;
+import com.nomosiki.entity.BlastFungusEntity;
 import com.nomosiki.entity.BritishEntity;
 import com.nomosiki.entity.BossMonsterEntity;
 import com.nomosiki.entity.CaptainEntity;
@@ -13,7 +14,13 @@ import com.nomosiki.entity.LunarFireball;
 import com.nomosiki.entity.OrcBeastEntity;
 import com.nomosiki.entity.OrcProjectile;
 import com.nomosiki.entity.FleshGolemEntity;
+import com.nomosiki.entity.GoblinArcherEntity;
+import com.nomosiki.entity.GoblinEntity;
+import com.nomosiki.entity.GoblinSpiderRiderEntity;
+import com.nomosiki.entity.HoglinRiderEntity;
+import com.nomosiki.entity.OrcNomosikEntity;
 import com.nomosiki.entity.SoulHarvesterEntity;
+import com.nomosiki.entity.SporeRiderEntity;
 import com.nomosiki.entity.KnightEntity;
 import com.nomosiki.entity.MermaidEntity;
 import com.nomosiki.entity.AshigaruArtilleristEntity;
@@ -314,6 +321,42 @@ public final class ModEntities {
 			.sized(3.3F, 3.1F).eyeHeight(1.35F).clientTrackingRange(12)
 			.build(NomosikiMod.id("goblin_spider").toString()));
 
+	public static final EntityType<OrcNomosikEntity> ORC_NOMOSIK = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("orc_nomosik"),
+		EntityType.Builder.of(OrcNomosikEntity::new, MobCategory.CREATURE)
+			.sized(0.6F, 1.8F).vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT).clientTrackingRange(10)
+			.build(NomosikiMod.id("orc_nomosik").toString()));
+	public static final EntityType<GoblinEntity> GOBLIN = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("goblin"),
+		EntityType.Builder.of(GoblinEntity::new, MobCategory.CREATURE)
+			.sized(0.4F, 1.2F).eyeHeight(1.08F).vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT).clientTrackingRange(10)
+			.build(NomosikiMod.id("goblin").toString()));
+	public static final EntityType<GoblinArcherEntity> GOBLIN_ARCHER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("goblin_archer"),
+		EntityType.Builder.of(GoblinArcherEntity::new, MobCategory.CREATURE)
+			.sized(0.4F, 1.2F).eyeHeight(1.08F).vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT).clientTrackingRange(10)
+			.build(NomosikiMod.id("goblin_archer").toString()));
+	public static final EntityType<HoglinRiderEntity> HOGLIN_RIDER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("hoglin_rider"),
+		EntityType.Builder.of(HoglinRiderEntity::new, MobCategory.CREATURE)
+			.sized(0.6F, 1.8F).vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT).clientTrackingRange(10)
+			.build(NomosikiMod.id("hoglin_rider").toString()));
+	public static final EntityType<GoblinSpiderRiderEntity> GOBLIN_SPIDER_RIDER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("goblin_spider_rider"),
+		EntityType.Builder.of(GoblinSpiderRiderEntity::new, MobCategory.CREATURE)
+			.sized(0.4F, 1.2F).eyeHeight(1.08F).vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT).clientTrackingRange(10)
+			.build(NomosikiMod.id("goblin_spider_rider").toString()));
+	public static final EntityType<SporeRiderEntity> SPORE_RIDER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("spore_rider"),
+		EntityType.Builder.of(SporeRiderEntity::new, MobCategory.CREATURE)
+			.sized(0.4F, 1.2F).eyeHeight(1.08F).vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT).clientTrackingRange(10)
+			.build(NomosikiMod.id("spore_rider").toString()));
+	public static final EntityType<BlastFungusEntity> BLAST_FUNGUS = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("blast_fungus"),
+		EntityType.Builder.of(BlastFungusEntity::new, MobCategory.CREATURE)
+			.sized(0.9F, 1.4F).eyeHeight(1.3F).passengerAttachments(BlastFungusEntity.SEAT_HEIGHT).clientTrackingRange(10)
+			.build(NomosikiMod.id("blast_fungus").toString()));
+
 	public static final EntityType<OrcProjectile> ORC_PROJECTILE = Registry.register(
 		BuiltInRegistries.ENTITY_TYPE, NomosikiMod.id("orc_projectile"),
 		EntityType.Builder.<OrcProjectile>of(OrcProjectile::new, MobCategory.MISC)
@@ -359,6 +402,13 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(FIRE_CHAOS, BossMonsterEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CYCLOPS, OrcBeastEntity.attributes(true));
 		FabricDefaultAttributeRegistry.register(GOBLIN_SPIDER, OrcBeastEntity.attributes(false));
+		FabricDefaultAttributeRegistry.register(ORC_NOMOSIK, NomosikEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(GOBLIN, NomosikEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(GOBLIN_ARCHER, ArcherEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(HOGLIN_RIDER, NomosikEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(GOBLIN_SPIDER_RIDER, ArcherEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SPORE_RIDER, NomosikEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(BLAST_FUNGUS, BlastFungusEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ANCIENT_ENT, ForestSpiritEntity.Kind.ANCIENT_ENT.attributes());
 		FabricDefaultAttributeRegistry.register(LUNAR_CHIMERA, ForestSpiritEntity.Kind.LUNAR_CHIMERA.attributes());
 		FabricDefaultAttributeRegistry.register(GREAT_HUNT, ForestSpiritEntity.Kind.GREAT_HUNT.attributes());
@@ -389,6 +439,13 @@ public final class ModEntities {
 		registerGroundPlacement(FIRE_CHAOS);
 		registerGroundPlacement(CYCLOPS);
 		registerGroundPlacement(GOBLIN_SPIDER);
+		registerGroundPlacement(ORC_NOMOSIK);
+		registerGroundPlacement(GOBLIN);
+		registerGroundPlacement(GOBLIN_ARCHER);
+		registerGroundPlacement(HOGLIN_RIDER);
+		registerGroundPlacement(GOBLIN_SPIDER_RIDER);
+		registerGroundPlacement(SPORE_RIDER);
+		registerGroundPlacement(BLAST_FUNGUS);
 		registerGroundPlacement(ANCIENT_ENT);
 		registerGroundPlacement(LUNAR_CHIMERA);
 		registerGroundPlacement(GREAT_HUNT);

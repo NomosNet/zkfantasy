@@ -43,6 +43,7 @@ public final class MageEntity extends MonkEntity {
     public String school() { return entityData.get(SCHOOL); }
     public boolean isOrcMage() { return school().equals("orc"); }
     @Override public String getRaceTranslationKey() { return "nomosiki.mage."+school(); }
+    @Override public NomosikRace defaultRace() { return isOrcMage() ? NomosikRace.ORC : NomosikRace.HUMAN; }
 
     private ItemStack tool(String suffix) {
         var key = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("zkmagic",school()+"_"+suffix);

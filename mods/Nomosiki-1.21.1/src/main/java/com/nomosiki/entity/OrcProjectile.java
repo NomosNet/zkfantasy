@@ -1,6 +1,7 @@
 package com.nomosiki.entity;
 
 import com.nomosiki.registry.ModEntities;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -14,6 +15,8 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -70,6 +73,7 @@ public final class OrcProjectile extends ThrowableItemProjectile {
 					target.knockback(0.8, point.x - target.getX(), point.z - target.getZ());
 				}
 			}
+			damageImpactBlocks(server, point);
 			server.sendParticles(ParticleTypes.EXPLOSION, point.x, point.y, point.z, 3, 0.6, 0.3, 0.6, 0);
 			server.playSound(null, point.x, point.y, point.z, SoundEvents.STONE_BREAK, SoundSource.NEUTRAL, 3, 0.55F);
 		} else if (hit instanceof EntityHitResult contact && contact.getEntity() instanceof LivingEntity target
@@ -82,5 +86,29 @@ public final class OrcProjectile extends ThrowableItemProjectile {
 			}
 		}
 		discard();
+	}
+
+	/** Siege boulder chips gates and walls at the impact point without a TNT crater. */
+	private static void damageImpactBlocks(ServerLevel server, Vec3 point) {
+		BlockPos center = BlockPos.containing(point);
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dy = -1; dy <= 1; dy++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					if (dx * dx + dy * dy + dz * dz > 2) {
+						continue;
+					}
+					BlockPos pos = center.offset(dx, dy, dz);
+					BlockState state = server.getBlockState(pos);
+					if (state.isAir() || state.is(Blocks.BEDROCK) || state.is(Blocks.BARRIER) || state.is(Blocks.END_PORTAL_FRAME)) {
+						continue;
+					}
+					float hardness = state.getDestroySpeed(server, pos);
+					if (hardness < 0.0F || hardness >= 50.0F) {
+						continue;
+					}
+					server.destroyBlock(pos, false);
+				}
+			}
+		}
 	}
 }

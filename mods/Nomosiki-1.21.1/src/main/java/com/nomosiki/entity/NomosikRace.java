@@ -6,15 +6,16 @@ import java.util.Locale;
 /**
  * Visual / gameplay lineage for nomosiki. Serialized to NBT and network as a stable byte id (not {@link Enum#ordinal()}).
  * <p>
- * Historical roster is humans only. Legacy fantasy race ids 1–6 still parse and map to {@link #HUMAN}.
+ * Playable races are humans and orcs. Legacy fantasy race ids 2–6 still parse and map to {@link #HUMAN}.
  */
 public enum NomosikRace {
-	HUMAN(0, true);
+	HUMAN(0, true),
+	ORC(1, true);
 
 	/** Inclusive highest id that was ever written to disk/network (legacy fantasy races). */
 	public static final byte MAX_WIRE_ID = 6;
 
-	private static final List<NomosikRace> PLAYABLE = List.of(HUMAN);
+	private static final List<NomosikRace> PLAYABLE = List.of(HUMAN, ORC);
 
 	/** Vanilla humanoid standing height the {@link net.minecraft.world.entity.EntityType} is built for (see {@link com.nomosiki.registry.ModEntities}). */
 	public static final float DEFAULT_STANDING_HEIGHT = 1.8F;
@@ -41,7 +42,7 @@ public enum NomosikRace {
 	}
 
 	public static NomosikRace fromId(byte id) {
-		return HUMAN;
+		return id == ORC.wireId ? ORC : HUMAN;
 	}
 
 	public byte id() {
@@ -60,11 +61,11 @@ public enum NomosikRace {
 	 * Main tint for {@link net.minecraft.world.item.SpawnEggItem} rows (creative / inventory silhouette).
 	 */
 	public int spawnEggShellRgb() {
-		return 0x8B5A2B;
+		return this == ORC ? 0x3F6B2A : 0x8B5A2B;
 	}
 
 	/** Spot color on spawn eggs (secondary layer). */
 	public int spawnEggSpotRgb() {
-		return 0x5D4037;
+		return this == ORC ? 0xC4A35A : 0x5D4037;
 	}
 }

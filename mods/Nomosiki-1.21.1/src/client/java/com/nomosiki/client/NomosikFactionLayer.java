@@ -17,6 +17,10 @@ public final class NomosikFactionLayer<T extends NomosikEntity, M extends Humano
 	@Override
 	public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
 		if (entity.getType() == com.nomosiki.registry.ModEntities.STAG_ARCHER) return;
+		if (entity.getUnitCulture() == com.nomosiki.entity.NomosikCulture.ORC
+			|| entity.getNomosikRace() == com.nomosiki.entity.NomosikRace.ORC) {
+			return;
+		}
 		if (NomosikTextures.resolveFactionUnitSkin(entity, Minecraft.getInstance().getResourceManager()) != null) {
 			return;
 		}

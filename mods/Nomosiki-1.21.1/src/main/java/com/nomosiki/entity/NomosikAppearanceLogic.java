@@ -9,7 +9,7 @@ final class NomosikAppearanceLogic {
 	}
 
 	static NomosikRace getNomosikRace(NomosikEntity entity) {
-		return NomosikRace.HUMAN;
+		return NomosikRace.normalizeForPlay(NomosikRace.fromId(entity.getEntityData().get(NomosikEntity.DATA_NOMOSIK_RACE)));
 	}
 
 	static int getHumanSkinVariant(NomosikEntity entity) {
@@ -42,7 +42,7 @@ final class NomosikAppearanceLogic {
 		}
 		entity.guiPreview = true;
 		entity.guiPreviewFactionColor = factionColor;
-		entity.getEntityData().set(NomosikEntity.DATA_NOMOSIK_RACE, NomosikRace.HUMAN.id());
+		entity.getEntityData().set(NomosikEntity.DATA_NOMOSIK_RACE, NomosikRace.normalizeForPlay(race).id());
 		entity.getEntityData().set(NomosikEntity.DATA_HUMAN_SKIN_VARIANT, Math.floorMod(humanSkinVariant, NomosikEntity.HUMAN_SKIN_VARIANT_COUNT));
 		entity.refreshDimensions();
 	}
@@ -51,7 +51,7 @@ final class NomosikAppearanceLogic {
 		if (entity.level().isClientSide()) {
 			return;
 		}
-		entity.getEntityData().set(NomosikEntity.DATA_NOMOSIK_RACE, NomosikRace.HUMAN.id());
+		entity.getEntityData().set(NomosikEntity.DATA_NOMOSIK_RACE, NomosikRace.normalizeForPlay(race).id());
 		entity.refreshDimensions();
 		if (entity.level() instanceof ServerLevel serverLevel) {
 			NomosikiHorseMount.ensureMountMatchesRole(entity, serverLevel);
@@ -60,8 +60,9 @@ final class NomosikAppearanceLogic {
 	}
 
 	static void tickServer(NomosikEntity entity) {
-		if (entity.getEntityData().get(NomosikEntity.DATA_NOMOSIK_RACE) != NomosikRace.HUMAN.id()) {
-			setNomosikRace(entity, NomosikRace.HUMAN);
+		NomosikRace expected = entity.defaultRace();
+		if (entity.getEntityData().get(NomosikEntity.DATA_NOMOSIK_RACE) != expected.id()) {
+			setNomosikRace(entity, expected);
 		}
 		rollHumanSkinIfNeeded(entity);
 	}

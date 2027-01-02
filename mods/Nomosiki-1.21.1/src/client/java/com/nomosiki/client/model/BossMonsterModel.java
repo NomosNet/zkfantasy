@@ -14,9 +14,13 @@ public class BossMonsterModel<T extends BossMonsterEntity> extends GeoModel<T> {
 	private final boolean translucent;
 
 	public BossMonsterModel(String name, boolean translucent) {
+		this(name, "textures/entity/" + name + ".png", translucent);
+	}
+
+	public BossMonsterModel(String name, String texturePath, boolean translucent) {
 		this.model = NomosikiMod.id("geo/" + name + ".geo.json");
-		this.texture = NomosikiMod.id("textures/entity/" + name + ".png");
-		this.glowTexture = NomosikiMod.id("textures/entity/" + name + "_e.png");
+		this.texture = NomosikiMod.id(texturePath);
+		this.glowTexture = NomosikiMod.id(texturePath.replace(".png", "_e.png"));
 		this.animation = NomosikiMod.id("animations/" + name + ".animation.json");
 		this.translucent = translucent;
 	}

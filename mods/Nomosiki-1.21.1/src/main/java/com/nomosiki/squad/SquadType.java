@@ -30,6 +30,12 @@ import java.util.Locale;
  *   <li>18 — {@link #SAMURAI_MUSKETEER}</li>
  *   <li>19 — {@link #BRITISH_MUSKETEER}</li>
  *   <li>20 — {@link #CAPTAIN}</li>
+ *   <li>23 — {@link #ORC_INFANTRY}</li>
+ *   <li>24 — {@link #GOBLIN_ARCHER}</li>
+ *   <li>25 — {@link #HOGLIN_RIDER}</li>
+ *   <li>26 — {@link #GOBLIN_SPIDER_RIDER}</li>
+ *   <li>27 — {@link #SPORE_RIDER}</li>
+ *   <li>28 — {@link #GOBLIN_INFANTRY}</li>
  * </ul>
  * Legacy fantasy ids 3 (mage), 5 (giant), 6 (spore rider) map to {@link #INFANTRY} on load.
  */
@@ -71,14 +77,27 @@ public enum SquadType {
 	/** British firearm infantry; wire id 19. */
 	BRITISH_MUSKETEER(19),
 	/** Ship helm; wire id 20. */
-	CAPTAIN(20);
+	CAPTAIN(20),
+	/** Orc line infantry; wire id 23. */
+	ORC_INFANTRY(23),
+	/** Goblin archer; wire id 24. */
+	GOBLIN_ARCHER(24),
+	/** Orc hoglin rider; wire id 25. */
+	HOGLIN_RIDER(25),
+	/** Goblin spider rider; wire id 26. */
+	GOBLIN_SPIDER_RIDER(26),
+	/** Goblin spore rider; wire id 27. Do not reuse retired id 6. */
+	SPORE_RIDER(27),
+	/** Goblin infantry; wire id 28. */
+	GOBLIN_INFANTRY(28);
 
 	/** Highest id written to disk and network; inclusive (includes retired fantasy branches). */
-	public static final byte MAX_WIRE_ID = 22;
+	public static final byte MAX_WIRE_ID = 28;
 
 	private static final List<SquadType> PLAYABLE = List.of(
 		INFANTRY, ARCHER, KNIGHT, SAMURAI, SAMURAI_ARCHER, SAMURAI_CAVALRY, SAMURAI_ARCHER_CAVALRY, NOMAD, BRITISH, SPANISH, NINJA, MONK, MONK_ARCHER, MONK_CAVALRY, ARTILLERIST, SPANISH_ARTILLERIST,
-		ASHIGARU_MUSKETEER, SAMURAI_MUSKETEER, BRITISH_MUSKETEER, CAPTAIN);
+		ASHIGARU_MUSKETEER, SAMURAI_MUSKETEER, BRITISH_MUSKETEER, CAPTAIN,
+		ORC_INFANTRY, GOBLIN_INFANTRY, GOBLIN_ARCHER, HOGLIN_RIDER, GOBLIN_SPIDER_RIDER, SPORE_RIDER);
 
 	private final byte wireId;
 
@@ -107,6 +126,12 @@ public enum SquadType {
 			case 18 -> SAMURAI_MUSKETEER;
 			case 19 -> BRITISH_MUSKETEER;
 			case 20 -> CAPTAIN;
+			case 23 -> ORC_INFANTRY;
+			case 24 -> GOBLIN_ARCHER;
+			case 25 -> HOGLIN_RIDER;
+			case 26 -> GOBLIN_SPIDER_RIDER;
+			case 27 -> SPORE_RIDER;
+			case 28 -> GOBLIN_INFANTRY;
 			default -> INFANTRY;
 		};
 	}
