@@ -20,6 +20,33 @@ import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.*;
 public class MagicGameTests implements FabricGameTest {
     @GameTest(template=EMPTY_STRUCTURE)
+    public void mageKits(GameTestHelper h){
+        for(var race:School.values()){
+            String name=race.name().toLowerCase(Locale.ROOT);
+            var p=player(h,race,"Kit"+name);
+            h.assertTrue(Casting.focus(p),"matching "+race);
+            var state=Casting.state(p);
+            state.mask=173;
+            state.opened=Casting.now(p);
+            Gear.updateBook(p,state);
+            var tag=p.getOffhandItem().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag();
+            h.assertTrue(tag.getBoolean("zkOpen")&&tag.getInt("zkMask")==173,"book data");
+            state.opened=-1;
+            Gear.updateBook(p,state);
+            h.assertTrue(!p.getOffhandItem().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag().getBoolean("zkOpen"),"closed");
+            p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Gear.items.get(race==ELF?"human_book":"elf_book")));
+            h.assertTrue(!Casting.focus(p),"wrong school");
+            if(!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("nomosiki"))continue;
+            var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("nomosiki",name+"_mage_spawn_egg");
+            var egg=(SpawnEggItem)net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+            var stack=new ItemStack(egg);
+            var mage=(LivingEntity)egg.getType(stack).spawn(h.getLevel(),stack,null,h.absolutePos(new BlockPos(2,2,2)),MobSpawnType.SPAWN_EGG,false,false);
+            h.assertTrue(mage!=null&&school(mage)==race&&Casting.focus(mage),"egg "+race);
+            mage.discard();
+        }
+        h.succeed();
+    }
+    @GameTest(template=EMPTY_STRUCTURE)
     public void releaseDirection(GameTestHelper h){
         var caster=player(h,ORC,"FreeAim");
         caster.setYRot(90);caster.setXRot(0);
@@ -103,6 +130,16 @@ public class MagicGameTests implements FabricGameTest {
         if(!installed){mage.addTag("zk.mage");mage.addTag("zkmagic.ELF");Squad.mages.add(mage);}
         h.assertTrue(Squad.mages.contains(mage)&&school(mage)==ELF,"mage registered");
         var victim=h.spawn(EntityType.ZOMBIE,1,2,6);victim.setNoAi(true);victim.setNoGravity(true);
+        if(installed){
+            h.assertTrue(Casting.focus(mage),"spawned mage equipment");
+            var book=mage.getOffhandItem();var staff=mage.getMainHandItem();
+            mage.setItemSlot(EquipmentSlot.OFFHAND,ItemStack.EMPTY);
+            h.assertTrue(!castNpc(mage,"polar",victim),"missing book");
+            mage.setItemSlot(EquipmentSlot.OFFHAND,book);
+            mage.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+            h.assertTrue(!castNpc(mage,"polar",victim),"missing staff");
+            mage.setItemSlot(EquipmentSlot.MAINHAND,staff);
+        }
         victim.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
         mage.setNoGravity(true);mage.setTarget(victim);
         h.succeedWhen(()->h.assertTrue(Casting.state(mage).cooldown.containsKey("polar")
@@ -195,7 +232,8 @@ public class MagicGameTests implements FabricGameTest {
         var p=net.fabricmc.fabric.api.entity.FakePlayer.get(h.getLevel(),profile);
         p.setPos(h.absolutePos(new BlockPos(2,2,2)).getBottomCenter());
         p.addTag("zkmagic."+race);
-        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.BLAZE_ROD));
+        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Gear.items.get(race.name().toLowerCase(java.util.Locale.ROOT)+"_staff")));
+        p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Gear.items.get(race.name().toLowerCase(java.util.Locale.ROOT)+"_book")));
         return p;
     }
     @GameTest(template=EMPTY_STRUCTURE,timeoutTicks=270)

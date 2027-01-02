@@ -61,6 +61,7 @@ final class Ritual {
         return false;
     }
     boolean join(LivingEntity e){
+        if(Gear.mage(e)&&!Casting.focus(e))return false;
         if(started||school(e)!=race||!x.valid(e)||e.distanceToSqr(altar.getCenter())>25||!(e instanceof ServerPlayer)&&group.size()<(great?3:2))return false;
         var s=Casting.state(e);
         if(s.active!=null||s.opened>=0||!s.knows(formulas[group.size()])&&e instanceof ServerPlayer||
@@ -125,7 +126,7 @@ final class Ritual {
         for(var r:List.copyOf(circles)){
             r.age++;
             if(!r.x.w.hasChunkAt(r.altar)||!r.x.w.getBlockState(r.altar).is(Blocks.LODESTONE)||
-                r.group.stream().anyMatch(e->!r.x.valid(e)||school(e)!=r.race||e.distanceToSqr(r.places.get(e))>1)){
+                r.group.stream().anyMatch(e->!r.x.valid(e)||Gear.mage(e)&&!Casting.focus(e)||school(e)!=r.race||e.distanceToSqr(r.places.get(e))>1)){
                 r.finish(false,false);continue;
             }
             if(!r.started){if(r.age>600)r.finish(false,false);continue;}

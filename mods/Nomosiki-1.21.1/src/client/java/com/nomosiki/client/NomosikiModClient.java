@@ -209,6 +209,13 @@ public class NomosikiModClient implements ClientModInitializer {
 		spawnEggs.remove(ModItems.ABYSS_MERMAID_SPAWN_EGG);
 		spawnEggs.remove(ModItems.SOUL_HARVESTER_SPAWN_EGG);
 		spawnEggs.remove(ModItems.FIRE_CHAOS_SPAWN_EGG);
+		spawnEggs.remove(ModItems.HUMAN_MAGE_SPAWN_EGG);
+		spawnEggs.remove(ModItems.ELF_MAGE_SPAWN_EGG);
+		spawnEggs.remove(ModItems.DEMON_MAGE_SPAWN_EGG);
+		spawnEggs.remove(ModItems.DWARF_MAGE_SPAWN_EGG);
+		spawnEggs.remove(ModItems.UNDEAD_MAGE_SPAWN_EGG);
+		spawnEggs.remove(ModItems.ATLANTEAN_MAGE_SPAWN_EGG);
+		spawnEggs.remove(ModItems.BEASTFOLK_MAGE_SPAWN_EGG);
 		spawnEggs.remove(ModItems.ORC_MAGE_SPAWN_EGG);
 		spawnEggs.remove(ModItems.CYCLOPS_SPAWN_EGG);
 		spawnEggs.remove(ModItems.GOBLIN_SPIDER_SPAWN_EGG);

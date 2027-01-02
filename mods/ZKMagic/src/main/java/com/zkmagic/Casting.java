@@ -80,7 +80,7 @@ final class Casting {
     static void hint(LivingEntity e,String key,Object...args){
         if(e instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("zk."+key,args),true);
     }
-    static boolean focus(LivingEntity e){return e.getMainHandItem().is(Items.BLAZE_ROD);}
+    static boolean focus(LivingEntity e){return Gear.pair(e,school(e));}
     static boolean study(ServerPlayer p){return p.level().getBlockState(p.blockPosition().below()).is(Blocks.ENCHANTING_TABLE) && state(p).combat<=now(p);}
     static void input(ServerPlayer p,String text){
         if(!p.isAlive()||p.isSpectator()||school(p)==null||school(p)==DWARF||!focus(p))return;
@@ -120,6 +120,7 @@ final class Casting {
     }
     static boolean valid(Cast x,State s){
         var e=x.c;var t=x.t;var id=x.id;var a=Effects.aims.get(id);
+        if(Gear.mage(e)&&!focus(e))return false;
         if(x.w!=e.level()||!x.valid(e)||!x.valid(t)||school(e)!=x.school||e.distanceTo(t)>x.range||
             (e!=t&&!e.hasLineOfSight(t))||Combat.has(e,"root")||Combat.has(e,"ancestor")||Ritual.busy(e))return false;
         // A point sampled when a free shot began may be behind cover by the time the caster turns.
@@ -181,6 +182,7 @@ final class Casting {
         for(var e:List.copyOf(states.keySet())){
             if(!e.isAlive()||e.isRemoved()||school(e)==null){states.remove(e);continue;}
             var s=state(e);long n=now(e);
+            Gear.updateBook(e,s);
             if(s.debt>0&&n>=s.debt){s.spark=max(0,s.spark-Settings.number("debt"));s.debt=0;s.save(e);}
             if(n%20==0){
                 s.cooldown.values().removeIf(t->t<=n);

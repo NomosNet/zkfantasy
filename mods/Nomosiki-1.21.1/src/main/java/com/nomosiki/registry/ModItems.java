@@ -52,9 +52,23 @@ public final class ModItems {
 	public static final Item NINJA_SPAWN_EGG = register(
 		"ninja_spawn_egg",
 		new SpawnEggItem(ModEntities.NINJA, 0x1A1A1A, 0x8B1E2D, new Item.Properties()));
+	public static final Item HUMAN_MAGE_SPAWN_EGG = register("human_mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0xefca53, 0x242032, mageProperties("human")));
+	public static final Item ELF_MAGE_SPAWN_EGG = register("elf_mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0x9966db, 0x242032, mageProperties("elf")));
+	public static final Item DEMON_MAGE_SPAWN_EGG = register("demon_mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0xda331f, 0x242032, mageProperties("demon")));
+	public static final Item DWARF_MAGE_SPAWN_EGG = register("dwarf_mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0xbf8024, 0x242032, mageProperties("dwarf")));
+	public static final Item UNDEAD_MAGE_SPAWN_EGG = register("undead_mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0x34dfde, 0x242032, mageProperties("undead")));
+	public static final Item ATLANTEAN_MAGE_SPAWN_EGG = register("atlantean_mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0x15899a, 0x242032, mageProperties("atlantean")));
+	public static final Item BEASTFOLK_MAGE_SPAWN_EGG = register("beastfolk_mage_spawn_egg",
+		new SpawnEggItem(ModEntities.MAGE, 0xc67121, 0x242032, mageProperties("beastfolk")));
 	// Register the variant first so byId(MAGE) still returns the standard egg.
 	public static final Item ORC_MAGE_SPAWN_EGG = register("orc_mage_spawn_egg",
-		new SpawnEggItem(ModEntities.MAGE, 0x63833B, 0xE2B74D, orcMageProperties()));
+		new SpawnEggItem(ModEntities.MAGE, 0x63833B, 0xE2B74D, mageProperties("orc")));
 	public static final Item CYCLOPS_SPAWN_EGG = register("cyclops_spawn_egg",
 		new SpawnEggItem(ModEntities.CYCLOPS, 0x407477, 0xFFB520, new Item.Properties()));
 	public static final Item GOBLIN_SPIDER_SPAWN_EGG = register("goblin_spider_spawn_egg",
@@ -130,6 +144,13 @@ public final class ModItems {
 		SPANISH_SPAWN_EGG,
 		NINJA_SPAWN_EGG,
 		MAGE_SPAWN_EGG,
+		HUMAN_MAGE_SPAWN_EGG,
+		ELF_MAGE_SPAWN_EGG,
+		DEMON_MAGE_SPAWN_EGG,
+		DWARF_MAGE_SPAWN_EGG,
+		UNDEAD_MAGE_SPAWN_EGG,
+		ATLANTEAN_MAGE_SPAWN_EGG,
+		BEASTFOLK_MAGE_SPAWN_EGG,
 		ORC_MAGE_SPAWN_EGG,
 		CYCLOPS_SPAWN_EGG,
 		GOBLIN_SPIDER_SPAWN_EGG,
@@ -152,10 +173,10 @@ public final class ModItems {
 		FLESH_GOLEM_SPAWN_EGG
 	);
 
-	private static Item.Properties orcMageProperties() {
+	private static Item.Properties mageProperties(String school) {
 		CompoundTag data = new CompoundTag();
 		data.putString("id", NomosikiMod.id("mage").toString());
-		data.putBoolean("OrcMage", true);
+		data.putString("MageEgg", school);
 		return new Item.Properties().component(DataComponents.ENTITY_DATA, CustomData.of(data));
 	}
 

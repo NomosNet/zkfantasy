@@ -43,7 +43,8 @@ final class Orc {
         return true;
     }
     static boolean iron(Cast x){
-        return (x.c.getMainHandItem().is(Items.SHIELD)||x.c.getOffhandItem().is(Items.SHIELD))&&Combat.mark(x,x.c);
+        return (x.c.getMainHandItem().is(Items.SHIELD)||x.c.getOffhandItem().is(Items.SHIELD)
+            ||x.c instanceof ServerPlayer p&&p.getInventory().items.stream().anyMatch(stack->stack.is(Items.SHIELD)))&&Combat.mark(x,x.c);
     }
     static boolean wind(Cast x){
         return x.run(1,i->{

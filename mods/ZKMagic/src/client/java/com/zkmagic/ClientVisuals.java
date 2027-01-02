@@ -119,6 +119,15 @@ final class ClientVisuals {
     static void smoke(Minecraft mc){
         var buffers=mc.renderBuffers().bufferSource();
         var gui=new net.minecraft.client.gui.GuiGraphics(mc,buffers);
+        Gear.items.forEach((key,item)->{
+            if(key.endsWith("_book")||key.endsWith("_staff")){
+                var stack=new net.minecraft.world.item.ItemStack(item);
+                if(!mc.getItemRenderer().getModel(stack,null,null,0).isCustomRenderer())
+                    throw new IllegalStateException("Missing focus renderer: "+key);
+                gui.renderItem(stack,0,0);
+                gui.flush();
+            }
+        });
         for(var school:MagicApi.School.values()){
             if(school==MagicApi.School.DWARF)continue;
             var screen=new ClientCircle(school.name()+";80;255");

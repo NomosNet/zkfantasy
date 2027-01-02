@@ -29,6 +29,13 @@ final class Gear {
         items.put(id,Registry.register(BuiltInRegistries.ITEM,ResourceLocation.fromNamespaceAndPath("zkmagic",id),new Item(new Item.Properties().stacksTo(count))));
     }
     static void init(){
+        for(var school:School.values()){
+            String prefix=school.name().toLowerCase(Locale.ROOT);
+            add(prefix+"_book",1);
+            add(prefix+"_staff",1);
+        }
+        net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
+            .register(entries->items.forEach((id,item)->{if(id.endsWith("_book")||id.endsWith("_staff"))entries.accept(item);}));
         add("charge",64);add("plate",1);
         for(var a:spells.values())if(a.school()==DWARF)add(a.id(),1);
         net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((p,level,hand,hit)->{
@@ -95,8 +102,35 @@ final class Gear {
         }
         return e.getOffhandItem();
     }
+    static boolean mage(LivingEntity e){
+        return BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals("nomosiki:mage");
+    }
+    static boolean pair(LivingEntity e,School race){
+        if(race==null)return false;
+        String id=race.name().toLowerCase(Locale.ROOT);
+        return e.getMainHandItem().is(items.get(id+"_staff")) && e.getOffhandItem().is(items.get(id+"_book"));
+    }
+    static void updateBook(LivingEntity e,Casting.State s){
+        var book=e.getOffhandItem();
+        if(!pair(e,s.race))return;
+        var tag=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+        boolean open=s.opened>=0||s.active!=null||Ritual.busy(e);
+        long now=e.level().getGameTime();
+        if(tag.getBoolean("zkOpen")!=open || tag.getInt("zkMask")!=s.mask || open&&now-tag.getLong("zkSeen")>=10){
+            if(tag.getBoolean("zkOpen")!=open){
+                long elapsed=Math.max(0,now-tag.getLong("zkAt"));
+                float previous=tag.getFloat("zkFrom");
+                tag.putFloat("zkFrom",open?Math.max(0,previous-elapsed/4f):Math.min(1,previous+elapsed/5f));
+                tag.putLong("zkAt",now);
+            }
+            tag.putLong("zkSeen",now);
+            tag.putBoolean("zkOpen",open);
+            tag.putInt("zkMask",s.mask);
+            book.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
+        }
+    }
     static boolean ready(LivingEntity e,String id){
-        return (!(e instanceof ServerPlayer)||e.getMainHandItem().is(items.get(id)))&&charge(e).is(items.get("charge"))&&
+        return (!(e instanceof ServerPlayer)||e.getMainHandItem().is(items.get(id)))&&(mage(e)?charges(e.getMainHandItem())<16:charge(e).is(items.get("charge")))&&
             !e.isInWaterRainOrBubble()&&!Combat.has(e,"wet")&&!nextToWater(e);
     }
     static boolean nextToWater(LivingEntity e){
@@ -108,6 +142,7 @@ final class Gear {
     }
     static void spend(LivingEntity e,boolean sealed){
         if(sealed)CustomData.update(DataComponents.CUSTOM_DATA,e.getOffhandItem(),n->n.putInt("zkCharges",n.getInt("zkCharges")-1));
+        else if(mage(e))CustomData.update(DataComponents.CUSTOM_DATA,e.getMainHandItem(),n->n.putInt("zkCharges",n.getInt("zkCharges")+1));
         else charge(e).shrink(1);
     }
 }

@@ -106,7 +106,7 @@ public final class Magic implements ModInitializer {
                 try{Settings.load();}catch(Exception ex){ctx.getSource().sendFailure(Component.literal("zkmagic.json "+ex));return 0;}
                 ctx.getSource().sendSuccess(()->Component.translatable("zk.reload"),false);return 1;
             }));
-            for(String cmd:List.of("list","all","reset","spark","clear","devices","active","minor","great","join")){
+            for(String cmd:List.of("list","all","reset","spark","clear","devices","kit","active","minor","great","join")){
                 var node=literal(cmd);
                 if(!Set.of("list","minor","great","join").contains(cmd))node.requires(src->src.hasPermission(2));
                 root.then(node.executes(ctx->command(ctx.getSource().getPlayerOrException(),cmd,"")));
@@ -139,7 +139,15 @@ public final class Magic implements ModInitializer {
             case "reset"->{var fresh=new Casting.State(s.race);s.mask=3;s.operatorMode=false;s.book.clear();s.ready.clear();s.book.addAll(fresh.book);s.ready.addAll(fresh.ready);}
             case "spark"->s.spark=Settings.number(s.race+"_cap");
             case "clear"->s.cooldown.clear();
-            case "devices"->Gear.items.forEach((key,item)->p.getInventory().add(new ItemStack(item,key.equals("charge")?64:1)));
+            case "kit"->{
+                String prefix=s.race.name().toLowerCase(java.util.Locale.ROOT);
+                for(String suffix:List.of("_staff","_book"))
+                    p.getInventory().placeItemBackInInventory(new ItemStack(Gear.items.get(prefix+suffix)));
+            }
+            case "devices"->Gear.items.forEach((key,item)->{
+                if(!key.endsWith("_staff")&&!key.endsWith("_book"))
+                    p.getInventory().add(new ItemStack(item,key.equals("charge")?64:1));
+            });
             case "cast"->ok=Casting.start(p,a,null,0,true);
             case "prepare"->{ok=s.book.contains(id)&&s.combat<=Casting.now(p)&&s.race==a.school();if(ok)s.prepare(id);}
             case "inscribe"->ok=Gear.inscribe(p,id);

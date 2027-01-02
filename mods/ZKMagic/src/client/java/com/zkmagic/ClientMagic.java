@@ -10,6 +10,7 @@ public final class ClientMagic implements ClientModInitializer {
     private boolean held;
     public void onInitializeClient() {
         ClientVisuals.init();
+        FocusRenderer.init();
         Fx.bolts.values().forEach(type->net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance()
             .register(type,sprites->(options,level,x,y,z,dx,dy,dz)->new ClientBolt(level,x,y,z,sprites)));
         ClientPlayNetworking.registerGlobalReceiver(Shape.ID,(shape,ctx)->{
@@ -41,7 +42,7 @@ public final class ClientMagic implements ClientModInitializer {
             ClientForms.tick();
             boolean pressed=down(mc);
             if (pressed && !held && mc.screen==null && mc.player!=null &&
-                mc.player.getMainHandItem().is(Items.BLAZE_ROD) && ClientPlayNetworking.canSend(Wire.ID))
+                java.util.Arrays.stream(MagicApi.School.values()).anyMatch(r->r!=MagicApi.School.DWARF&&Gear.pair(mc.player,r)) && ClientPlayNetworking.canSend(Wire.ID))
                 ClientPlayNetworking.send(new Wire("open"));
             held=pressed;
         });
